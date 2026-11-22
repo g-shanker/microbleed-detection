@@ -1,0 +1,613 @@
+=== run started 2026-11-26 00:37:58 ===
+[00:37:58] dataset: /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/gouri/microbleed-data/datasets/mIP-no-noise-frst-preblurred
+[00:37:58] variants: 22; subjects: 20
+[00:37:58] [1/20] mIP_Data_swan_COG0432
+[00:37:59]   loaded in 0.4s: shape (320, 348, 168), spacing (0.47, 0.47, 0.8)
+[00:38:09]   [1/22] pipeline: 3 lesions, 17607 background peaks, 9.8s
+[00:38:17]   [2/22] radii=[2, 3]: 3 lesions, 19327 background peaks, 8.5s
+[00:38:26]   [3/22] radii=[3, 4, 6]: 3 lesions, 17229 background peaks, 9.2s
+[00:38:37]   [4/22] radii=[2, 3, 4, 6, 8]: 3 lesions, 17476 background peaks, 11.0s
+[00:38:47]   [5/22] alpha=1: 3 lesions, 16409 background peaks, 9.9s
+[00:38:58]   [6/22] alpha=3: 3 lesions, 18245 background peaks, 11.1s
+[00:39:09]   [7/22] alpha=4: 3 lesions, 18590 background peaks, 11.2s
+[00:39:19]   [8/22] blur_factor=0.0: 3 lesions, 17409 background peaks, 9.4s
+[00:39:29]   [9/22] blur_factor=0.2: 3 lesions, 17907 background peaks, 9.9s
+[00:39:39]   [10/22] blur_factor=0.3: 3 lesions, 16074 background peaks, 10.0s
+[00:39:48]   [11/22] gradient_quantile=0.1: 3 lesions, 17534 background peaks, 9.5s
+[00:39:58]   [12/22] gradient_quantile=0.2: 3 lesions, 17256 background peaks, 9.6s
+[00:40:07]   [13/22] gradient_quantile=0.4: 3 lesions, 16235 background peaks, 9.3s
+[00:40:18]   [14/22] edge_margin=1: 3 lesions, 17798 background peaks, 10.5s
+[00:40:28]   [15/22] edge_margin=2: 3 lesions, 17776 background peaks, 10.0s
+[00:40:37]   [16/22] edge_margin=4: 3 lesions, 17273 background peaks, 9.8s
+[00:40:47]   [17/22] normalization=volume: 3 lesions, 17529 background peaks, 9.3s
+[00:40:58]   [18/22] mode=volume: 3 lesions, 19106 background peaks, 10.8s
+[00:41:07]   [19/22] through_slice_blur_mm=1.0: 3 lesions, 14175 background peaks, 9.8s
+[00:41:17]   [20/22] through_slice_blur_mm=2.0: 3 lesions, 10762 background peaks, 9.4s
+[00:41:26]   [21/22] slice-edge-volume-norm: 3 lesions, 17614 background peaks, 9.7s
+[00:41:36]   [22/22] volume-3d-quantile: 3 lesions, 19042 background peaks, 9.6s
+[00:41:36]   subject done in 218s; elapsed 3m37s, about 1h08m left
+[00:41:36] [2/20] mIP_Data_swan_COG0894
+[00:41:36]   loaded in 0.3s: shape (293, 360, 158), spacing (0.47, 0.47, 0.8)
+[00:41:44]   [1/22] pipeline: 5 lesions, 16169 background peaks, 8.0s
+[00:41:51]   [2/22] radii=[2, 3]: 5 lesions, 17630 background peaks, 6.7s
+[00:41:58]   [3/22] radii=[3, 4, 6]: 5 lesions, 15648 background peaks, 7.4s
+[00:42:07]   [4/22] radii=[2, 3, 4, 6, 8]: 5 lesions, 15995 background peaks, 8.7s
+[00:42:15]   [5/22] alpha=1: 5 lesions, 14986 background peaks, 7.8s
+[00:42:24]   [6/22] alpha=3: 5 lesions, 16799 background peaks, 8.8s
+[00:42:32]   [7/22] alpha=4: 5 lesions, 17148 background peaks, 8.6s
+[00:42:39]   [8/22] blur_factor=0.0: 5 lesions, 15912 background peaks, 7.1s
+[00:42:47]   [9/22] blur_factor=0.2: 5 lesions, 16296 background peaks, 8.0s
+[00:42:55]   [10/22] blur_factor=0.3: 5 lesions, 14590 background peaks, 8.0s
+[00:43:03]   [11/22] gradient_quantile=0.1: 5 lesions, 15999 background peaks, 7.3s
+[00:43:11]   [12/22] gradient_quantile=0.2: 5 lesions, 15761 background peaks, 8.2s
+[00:43:20]   [13/22] gradient_quantile=0.4: 5 lesions, 14903 background peaks, 8.9s
+[00:43:30]   [14/22] edge_margin=1: 5 lesions, 16251 background peaks, 10.4s
+[00:43:40]   [15/22] edge_margin=2: 5 lesions, 16579 background peaks, 9.7s
+[00:43:48]   [16/22] edge_margin=4: 5 lesions, 15838 background peaks, 8.0s
+[00:43:55]   [17/22] normalization=volume: 5 lesions, 16341 background peaks, 7.5s
+[00:44:05]   [18/22] mode=volume: 5 lesions, 17420 background peaks, 9.2s
+[00:44:12]   [19/22] through_slice_blur_mm=1.0: 5 lesions, 13004 background peaks, 7.5s
+[00:44:21]   [20/22] through_slice_blur_mm=2.0: 5 lesions, 9808 background peaks, 9.0s
+[00:44:29]   [21/22] slice-edge-volume-norm: 5 lesions, 16935 background peaks, 7.6s
+[00:44:36]   [22/22] volume-3d-quantile: 5 lesions, 16615 background peaks, 7.4s
+[00:44:36]   subject done in 180s; elapsed 6m37s, about 59m40s left
+[00:44:36] [3/20] mIP_Data_swan_COG1150
+[00:44:36]   loaded in 0.4s: shape (309, 367, 168), spacing (0.47, 0.47, 0.8)
+[00:44:47]   [1/22] pipeline: 26 lesions, 17757 background peaks, 11.0s
+[00:44:59]   [2/22] radii=[2, 3]: 26 lesions, 19399 background peaks, 11.7s
+[00:45:12]   [3/22] radii=[3, 4, 6]: 26 lesions, 17135 background peaks, 12.7s
+[00:45:25]   [4/22] radii=[2, 3, 4, 6, 8]: 26 lesions, 17580 background peaks, 13.5s
+[00:45:36]   [5/22] alpha=1: 26 lesions, 16557 background peaks, 10.3s
+[00:45:47]   [6/22] alpha=3: 26 lesions, 18476 background peaks, 11.0s
+[00:45:57]   [7/22] alpha=4: 26 lesions, 18743 background peaks, 10.9s
+[00:46:08]   [8/22] blur_factor=0.0: 26 lesions, 17512 background peaks, 10.5s
+[00:46:19]   [9/22] blur_factor=0.2: 26 lesions, 18000 background peaks, 10.7s
+[00:46:29]   [10/22] blur_factor=0.3: 26 lesions, 16199 background peaks, 10.3s
+[00:46:39]   [11/22] gradient_quantile=0.1: 26 lesions, 17709 background peaks, 9.6s
+[00:46:51]   [12/22] gradient_quantile=0.2: 26 lesions, 17482 background peaks, 12.4s
+[00:47:00]   [13/22] gradient_quantile=0.4: 26 lesions, 16549 background peaks, 9.4s
+[00:47:11]   [14/22] edge_margin=1: 26 lesions, 17846 background peaks, 10.4s
+[00:47:21]   [15/22] edge_margin=2: 26 lesions, 18005 background peaks, 10.5s
+[00:47:34]   [16/22] edge_margin=4: 26 lesions, 17214 background peaks, 12.8s
+[00:47:44]   [17/22] normalization=volume: 26 lesions, 18046 background peaks, 9.4s
+[00:47:56]   [18/22] mode=volume: 26 lesions, 19504 background peaks, 12.2s
+[00:48:05]   [19/22] through_slice_blur_mm=1.0: 26 lesions, 14252 background peaks, 9.8s
+[00:48:16]   [20/22] through_slice_blur_mm=2.0: 26 lesions, 10889 background peaks, 10.6s
+[00:48:25]   [21/22] slice-edge-volume-norm: 26 lesions, 18450 background peaks, 9.1s
+[00:48:36]   [22/22] volume-3d-quantile: 26 lesions, 20114 background peaks, 10.9s
+[00:48:36]   subject done in 240s; elapsed 10m37s, about 1h00m left
+[00:48:36] [4/20] mIP_Data_swan_COG1268
+[00:48:37]   loaded in 0.3s: shape (311, 330, 163), spacing (0.47, 0.47, 0.8)
+[00:48:45]   [1/22] pipeline: 58 lesions, 15448 background peaks, 8.3s
+[00:48:55]   [2/22] radii=[2, 3]: 58 lesions, 17197 background peaks, 9.8s
+[00:49:02]   [3/22] radii=[3, 4, 6]: 58 lesions, 15000 background peaks, 7.4s
+=== run started 2026-11-26 00:49:29 ===
+[00:49:29] dataset: /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/gouri/microbleed-data/datasets/mIP-no-noise-frst-preblurred
+[00:49:29] variants: 22; subjects: 20
+[00:49:29] [1/20] mIP_Data_swan_COG0432
+[00:49:29]   loaded in 0.4s: shape (320, 348, 168), spacing (0.47, 0.47, 0.8)
+[00:49:41]   [1/22] pipeline: 3 lesions, 17607 background peaks, 11.4s
+[00:49:51]   [2/22] radii=[2, 3]: 3 lesions, 19327 background peaks, 10.4s
+[00:50:01]   [3/22] radii=[3, 4, 6]: 3 lesions, 17229 background peaks, 9.3s
+[00:50:12]   [4/22] radii=[2, 3, 4, 6, 8]: 3 lesions, 17476 background peaks, 11.2s
+[00:50:22]   [5/22] alpha=1: 3 lesions, 16409 background peaks, 10.7s
+[00:50:34]   [6/22] alpha=3: 3 lesions, 18245 background peaks, 11.3s
+[00:50:45]   [7/22] alpha=4: 3 lesions, 18590 background peaks, 11.2s
+[00:50:56]   [8/22] blur_factor=0.0: 3 lesions, 17409 background peaks, 10.8s
+[00:51:06]   [9/22] blur_factor=0.2: 3 lesions, 17907 background peaks, 10.5s
+[00:51:17]   [10/22] blur_factor=0.3: 3 lesions, 16074 background peaks, 10.6s
+[00:51:27]   [11/22] gradient_quantile=0.1: 3 lesions, 17534 background peaks, 9.8s
+[00:51:38]   [12/22] gradient_quantile=0.2: 3 lesions, 17256 background peaks, 11.4s
+[00:51:47]   [13/22] gradient_quantile=0.4: 3 lesions, 16235 background peaks, 9.4s
+[00:51:58]   [14/22] edge_margin=1: 3 lesions, 17798 background peaks, 10.6s
+[00:52:08]   [15/22] edge_margin=2: 3 lesions, 17776 background peaks, 10.1s
+[00:52:21]   [16/22] edge_margin=4: 3 lesions, 17273 background peaks, 13.0s
+[00:52:33]   [17/22] normalization=volume: 3 lesions, 17529 background peaks, 12.1s
+[00:52:44]   [18/22] mode=volume: 3 lesions, 19106 background peaks, 11.2s
+[00:52:53]   [19/22] through_slice_blur_mm=1.0: 3 lesions, 14175 background peaks, 8.9s
+[00:53:03]   [20/22] through_slice_blur_mm=2.0: 3 lesions, 10762 background peaks, 9.5s
+[00:53:13]   [21/22] slice-edge-volume-norm: 3 lesions, 17614 background peaks, 9.7s
+[00:53:22]   [22/22] volume-3d-quantile: 3 lesions, 19042 background peaks, 9.8s
+[00:53:22]   subject done in 233s; elapsed 3m53s, about 1h13m left
+[00:53:22] [2/20] mIP_Data_swan_COG0894
+[00:53:23]   loaded in 0.3s: shape (293, 360, 158), spacing (0.47, 0.47, 0.8)
+[00:53:30]   [1/22] pipeline: 5 lesions, 16169 background peaks, 7.9s
+[00:53:37]   [2/22] radii=[2, 3]: 5 lesions, 17630 background peaks, 6.3s
+[00:53:44]   [3/22] radii=[3, 4, 6]: 5 lesions, 15648 background peaks, 7.3s
+[00:53:53]   [4/22] radii=[2, 3, 4, 6, 8]: 5 lesions, 15995 background peaks, 8.7s
+[00:54:00]   [5/22] alpha=1: 5 lesions, 14986 background peaks, 7.7s
+[00:54:09]   [6/22] alpha=3: 5 lesions, 16799 background peaks, 8.9s
+[00:54:18]   [7/22] alpha=4: 5 lesions, 17148 background peaks, 9.0s
+[00:54:26]   [8/22] blur_factor=0.0: 5 lesions, 15912 background peaks, 7.5s
+[00:54:34]   [9/22] blur_factor=0.2: 5 lesions, 16296 background peaks, 8.1s
+[00:54:42]   [10/22] blur_factor=0.3: 5 lesions, 14590 background peaks, 8.1s
+[00:54:50]   [11/22] gradient_quantile=0.1: 5 lesions, 15999 background peaks, 7.9s
+[00:54:58]   [12/22] gradient_quantile=0.2: 5 lesions, 15761 background peaks, 7.9s
+[00:55:05]   [13/22] gradient_quantile=0.4: 5 lesions, 14903 background peaks, 7.2s
+[00:55:13]   [14/22] edge_margin=1: 5 lesions, 16251 background peaks, 8.1s
+[00:55:22]   [15/22] edge_margin=2: 5 lesions, 16579 background peaks, 8.9s
+[00:55:30]   [16/22] edge_margin=4: 5 lesions, 15838 background peaks, 8.1s
+[00:55:38]   [17/22] normalization=volume: 5 lesions, 16341 background peaks, 7.5s
+[00:55:47]   [18/22] mode=volume: 5 lesions, 17420 background peaks, 8.8s
+[00:55:54]   [19/22] through_slice_blur_mm=1.0: 5 lesions, 13004 background peaks, 7.6s
+[00:56:02]   [20/22] through_slice_blur_mm=2.0: 5 lesions, 9808 background peaks, 7.6s
+[00:56:10]   [21/22] slice-edge-volume-norm: 5 lesions, 16935 background peaks, 7.7s
+[00:56:17]   [22/22] volume-3d-quantile: 5 lesions, 16615 background peaks, 7.8s
+[00:56:17]   subject done in 175s; elapsed 6m48s, about 1h01m left
+[00:56:17] [3/20] mIP_Data_swan_COG1150
+[00:56:18]   loaded in 0.4s: shape (309, 367, 168), spacing (0.47, 0.47, 0.8)
+[00:56:28]   [1/22] pipeline: 26 lesions, 17757 background peaks, 10.2s
+[00:56:36]   [2/22] radii=[2, 3]: 26 lesions, 19399 background peaks, 8.3s
+[00:56:45]   [3/22] radii=[3, 4, 6]: 26 lesions, 17135 background peaks, 8.7s
+[00:56:56]   [4/22] radii=[2, 3, 4, 6, 8]: 26 lesions, 17580 background peaks, 11.1s
+[00:57:06]   [5/22] alpha=1: 26 lesions, 16557 background peaks, 9.8s
+[00:57:17]   [6/22] alpha=3: 26 lesions, 18476 background peaks, 11.0s
+[00:57:28]   [7/22] alpha=4: 26 lesions, 18743 background peaks, 10.6s
+[00:57:40]   [8/22] blur_factor=0.0: 26 lesions, 17512 background peaks, 12.2s
+[00:57:54]   [9/22] blur_factor=0.2: 26 lesions, 18000 background peaks, 13.8s
+[00:58:05]   [10/22] blur_factor=0.3: 26 lesions, 16199 background peaks, 11.1s
+[00:58:16]   [11/22] gradient_quantile=0.1: 26 lesions, 17709 background peaks, 10.9s
+[00:58:28]   [12/22] gradient_quantile=0.2: 26 lesions, 17482 background peaks, 12.1s
+[00:58:38]   [13/22] gradient_quantile=0.4: 26 lesions, 16549 background peaks, 10.0s
+[00:58:48]   [14/22] edge_margin=1: 26 lesions, 17846 background peaks, 10.2s
+[00:58:58]   [15/22] edge_margin=2: 26 lesions, 18005 background peaks, 10.2s
+[00:59:08]   [16/22] edge_margin=4: 26 lesions, 17214 background peaks, 10.4s
+[00:59:18]   [17/22] normalization=volume: 26 lesions, 18046 background peaks, 9.9s
+[00:59:29]   [18/22] mode=volume: 26 lesions, 19504 background peaks, 11.0s
+[00:59:39]   [19/22] through_slice_blur_mm=1.0: 26 lesions, 14252 background peaks, 9.5s
+[00:59:48]   [20/22] through_slice_blur_mm=2.0: 26 lesions, 10889 background peaks, 8.9s
+[00:59:58]   [21/22] slice-edge-volume-norm: 26 lesions, 18450 background peaks, 10.7s
+[01:00:08]   [22/22] volume-3d-quantile: 26 lesions, 20114 background peaks, 10.1s
+[01:00:08]   subject done in 231s; elapsed 10m39s, about 1h00m left
+[01:00:08] [4/20] mIP_Data_swan_COG1268
+[01:00:09]   loaded in 0.3s: shape (311, 330, 163), spacing (0.47, 0.47, 0.8)
+[01:00:18]   [1/22] pipeline: 58 lesions, 15448 background peaks, 8.9s
+[01:00:24]   [2/22] radii=[2, 3]: 58 lesions, 17197 background peaks, 6.6s
+[01:00:33]   [3/22] radii=[3, 4, 6]: 58 lesions, 15000 background peaks, 8.7s
+[01:00:48]   [4/22] radii=[2, 3, 4, 6, 8]: 58 lesions, 15132 background peaks, 14.7s
+[01:00:58]   [5/22] alpha=1: 58 lesions, 14162 background peaks, 10.1s
+[01:01:08]   [6/22] alpha=3: 58 lesions, 16175 background peaks, 10.3s
+[01:01:20]   [7/22] alpha=4: 58 lesions, 16610 background peaks, 12.3s
+[01:01:31]   [8/22] blur_factor=0.0: 58 lesions, 15311 background peaks, 10.5s
+[01:01:41]   [9/22] blur_factor=0.2: 58 lesions, 15531 background peaks, 10.4s
+[01:01:50]   [10/22] blur_factor=0.3: 58 lesions, 13663 background peaks, 8.8s
+[01:02:00]   [11/22] gradient_quantile=0.1: 58 lesions, 15298 background peaks, 9.8s
+[01:02:08]   [12/22] gradient_quantile=0.2: 58 lesions, 15079 background peaks, 8.3s
+[01:02:16]   [13/22] gradient_quantile=0.4: 58 lesions, 14091 background peaks, 7.9s
+[01:02:24]   [14/22] edge_margin=1: 58 lesions, 15486 background peaks, 8.1s
+[01:02:36]   [15/22] edge_margin=2: 58 lesions, 15886 background peaks, 11.8s
+[01:02:45]   [16/22] edge_margin=4: 58 lesions, 15397 background peaks, 8.8s
+[01:02:53]   [17/22] normalization=volume: 58 lesions, 16489 background peaks, 8.3s
+[01:03:02]   [18/22] mode=volume: 58 lesions, 17020 background peaks, 9.3s
+[01:03:12]   [19/22] through_slice_blur_mm=1.0: 58 lesions, 12123 background peaks, 9.8s
+[01:03:21]   [20/22] through_slice_blur_mm=2.0: 58 lesions, 9122 background peaks, 9.1s
+[01:03:29]   [21/22] slice-edge-volume-norm: 58 lesions, 16791 background peaks, 8.3s
+[01:03:38]   [22/22] volume-3d-quantile: 58 lesions, 18456 background peaks, 8.7s
+[01:03:38]   subject done in 210s; elapsed 14m09s, about 56m36s left
+[01:03:38] [5/20] mIP_Data_swan_COG1374
+[01:03:38]   loaded in 0.3s: shape (282, 353, 164), spacing (0.47, 0.47, 0.8)
+[01:03:48]   [1/22] pipeline: 4 lesions, 15775 background peaks, 9.2s
+[01:03:55]   [2/22] radii=[2, 3]: 4 lesions, 17306 background peaks, 7.4s
+[01:04:04]   [3/22] radii=[3, 4, 6]: 4 lesions, 15398 background peaks, 8.5s
+[01:04:13]   [4/22] radii=[2, 3, 4, 6, 8]: 4 lesions, 15513 background peaks, 9.3s
+[01:04:21]   [5/22] alpha=1: 4 lesions, 14521 background peaks, 8.1s
+[01:04:31]   [6/22] alpha=3: 4 lesions, 16396 background peaks, 9.6s
+[01:04:41]   [7/22] alpha=4: 4 lesions, 16770 background peaks, 10.1s
+[01:04:49]   [8/22] blur_factor=0.0: 4 lesions, 15442 background peaks, 8.7s
+[01:04:57]   [9/22] blur_factor=0.2: 4 lesions, 15885 background peaks, 8.0s
+[01:05:07]   [10/22] blur_factor=0.3: 4 lesions, 14260 background peaks, 9.3s
+[01:05:17]   [11/22] gradient_quantile=0.1: 4 lesions, 15624 background peaks, 10.0s
+[01:05:25]   [12/22] gradient_quantile=0.2: 4 lesions, 15296 background peaks, 8.6s
+[01:05:33]   [13/22] gradient_quantile=0.4: 4 lesions, 14339 background peaks, 7.4s
+[01:05:43]   [14/22] edge_margin=1: 4 lesions, 15845 background peaks, 10.6s
+[01:05:55]   [15/22] edge_margin=2: 4 lesions, 16077 background peaks, 12.1s
+[01:06:04]   [16/22] edge_margin=4: 4 lesions, 15521 background peaks, 9.0s
+[01:06:13]   [17/22] normalization=volume: 4 lesions, 15453 background peaks, 9.0s
+[01:06:24]   [18/22] mode=volume: 4 lesions, 17188 background peaks, 10.3s
+[01:06:32]   [19/22] through_slice_blur_mm=1.0: 4 lesions, 12461 background peaks, 8.2s
+[01:06:40]   [20/22] through_slice_blur_mm=2.0: 4 lesions, 9477 background peaks, 8.2s
+[01:06:48]   [21/22] slice-edge-volume-norm: 4 lesions, 16113 background peaks, 8.2s
+[01:06:58]   [22/22] volume-3d-quantile: 4 lesions, 16562 background peaks, 9.5s
+[01:06:58]   subject done in 200s; elapsed 17m28s, about 52m26s left
+[01:06:58] [6/20] mIP_Data_swan_COG1611
+[01:06:58]   loaded in 0.6s: shape (322, 348, 165), spacing (0.47, 0.47, 0.8)
+[01:07:08]   [1/22] pipeline: 28 lesions, 17575 background peaks, 9.8s
+[01:07:16]   [2/22] radii=[2, 3]: 28 lesions, 19226 background peaks, 8.3s
+[01:07:25]   [3/22] radii=[3, 4, 6]: 28 lesions, 16798 background peaks, 8.8s
+[01:07:36]   [4/22] radii=[2, 3, 4, 6, 8]: 28 lesions, 17471 background peaks, 10.5s
+[01:07:47]   [5/22] alpha=1: 28 lesions, 16589 background peaks, 11.1s
+[01:07:58]   [6/22] alpha=3: 28 lesions, 18126 background peaks, 10.8s
+[01:08:08]   [7/22] alpha=4: 28 lesions, 18327 background peaks, 10.7s
+[01:08:17]   [8/22] blur_factor=0.0: 28 lesions, 17352 background peaks, 8.6s
+[01:08:29]   [9/22] blur_factor=0.2: 28 lesions, 17948 background peaks, 12.2s
+[01:08:39]   [10/22] blur_factor=0.3: 28 lesions, 16205 background peaks, 9.9s
+[01:08:49]   [11/22] gradient_quantile=0.1: 28 lesions, 17508 background peaks, 9.8s
+[01:08:58]   [12/22] gradient_quantile=0.2: 28 lesions, 17204 background peaks, 9.2s
+[01:09:08]   [13/22] gradient_quantile=0.4: 28 lesions, 16365 background peaks, 10.0s
+[01:09:21]   [14/22] edge_margin=1: 28 lesions, 17608 background peaks, 12.8s
+[01:09:32]   [15/22] edge_margin=2: 28 lesions, 17614 background peaks, 10.7s
+[01:09:40]   [16/22] edge_margin=4: 28 lesions, 16877 background peaks, 8.8s
+[01:09:50]   [17/22] normalization=volume: 28 lesions, 17865 background peaks, 9.9s
+[01:10:06]   [18/22] mode=volume: 28 lesions, 19201 background peaks, 15.9s
+[01:10:16]   [19/22] through_slice_blur_mm=1.0: 28 lesions, 14196 background peaks, 9.7s
+[01:10:25]   [20/22] through_slice_blur_mm=2.0: 28 lesions, 10957 background peaks, 9.3s
+[01:10:34]   [21/22] slice-edge-volume-norm: 28 lesions, 18065 background peaks, 9.2s
+[01:10:43]   [22/22] volume-3d-quantile: 28 lesions, 19052 background peaks, 9.2s
+[01:10:43]   subject done in 226s; elapsed 21m14s, about 49m33s left
+[01:10:43] [7/20] mIP_Data_swan_COG1666
+[01:10:44]   loaded in 0.3s: shape (296, 349, 168), spacing (0.47, 0.47, 0.8)
+[01:10:52]   [1/22] pipeline: 13 lesions, 16906 background peaks, 8.3s
+[01:10:59]   [2/22] radii=[2, 3]: 13 lesions, 18469 background peaks, 7.2s
+[01:11:07]   [3/22] radii=[3, 4, 6]: 13 lesions, 16362 background peaks, 7.7s
+[01:11:16]   [4/22] radii=[2, 3, 4, 6, 8]: 13 lesions, 16645 background peaks, 9.3s
+[01:11:25]   [5/22] alpha=1: 13 lesions, 15810 background peaks, 8.4s
+[01:11:34]   [6/22] alpha=3: 13 lesions, 17470 background peaks, 9.5s
+[01:11:44]   [7/22] alpha=4: 13 lesions, 17773 background peaks, 9.6s
+[01:11:52]   [8/22] blur_factor=0.0: 13 lesions, 16675 background peaks, 7.8s
+[01:12:00]   [9/22] blur_factor=0.2: 13 lesions, 17089 background peaks, 8.6s
+[01:12:09]   [10/22] blur_factor=0.3: 13 lesions, 15293 background peaks, 8.5s
+[01:12:17]   [11/22] gradient_quantile=0.1: 13 lesions, 16726 background peaks, 8.6s
+[01:12:26]   [12/22] gradient_quantile=0.2: 13 lesions, 16515 background peaks, 8.2s
+[01:12:34]   [13/22] gradient_quantile=0.4: 13 lesions, 15539 background peaks, 8.0s
+[01:12:42]   [14/22] edge_margin=1: 13 lesions, 17040 background peaks, 8.8s
+[01:12:51]   [15/22] edge_margin=2: 13 lesions, 17362 background peaks, 8.3s
+[01:12:59]   [16/22] edge_margin=4: 13 lesions, 16494 background peaks, 8.1s
+[01:13:06]   [17/22] normalization=volume: 13 lesions, 17323 background peaks, 7.3s
+[01:13:15]   [18/22] mode=volume: 13 lesions, 18363 background peaks, 8.8s
+[01:13:23]   [19/22] through_slice_blur_mm=1.0: 13 lesions, 13634 background peaks, 8.0s
+[01:13:35]   [20/22] through_slice_blur_mm=2.0: 13 lesions, 10191 background peaks, 12.5s
+[01:13:46]   [21/22] slice-edge-volume-norm: 13 lesions, 17421 background peaks, 10.8s
+[01:13:55]   [22/22] volume-3d-quantile: 13 lesions, 18744 background peaks, 8.6s
+[01:13:55]   subject done in 191s; elapsed 24m25s, about 45m22s left
+[01:13:55] [8/20] mIP_Data_swan_COG1877
+[01:13:55]   loaded in 0.4s: shape (326, 345, 168), spacing (0.47, 0.47, 0.8)
+[01:14:05]   [1/22] pipeline: 2 lesions, 18808 background peaks, 9.6s
+[01:14:13]   [2/22] radii=[2, 3]: 2 lesions, 20563 background peaks, 8.5s
+[01:14:22]   [3/22] radii=[3, 4, 6]: 2 lesions, 18121 background peaks, 8.7s
+[01:14:33]   [4/22] radii=[2, 3, 4, 6, 8]: 2 lesions, 18663 background peaks, 10.8s
+[01:14:43]   [5/22] alpha=1: 2 lesions, 17527 background peaks, 9.8s
+[01:14:53]   [6/22] alpha=3: 2 lesions, 19558 background peaks, 11.0s
+[01:15:05]   [7/22] alpha=4: 2 lesions, 20020 background peaks, 11.1s
+[01:15:14]   [8/22] blur_factor=0.0: 2 lesions, 18686 background peaks, 9.1s
+[01:15:24]   [9/22] blur_factor=0.2: 2 lesions, 19072 background peaks, 9.9s
+[01:15:33]   [10/22] blur_factor=0.3: 2 lesions, 17127 background peaks, 9.5s
+[01:15:42]   [11/22] gradient_quantile=0.1: 2 lesions, 18648 background peaks, 9.1s
+[01:15:51]   [12/22] gradient_quantile=0.2: 2 lesions, 18453 background peaks, 8.5s
+[01:15:59]   [13/22] gradient_quantile=0.4: 2 lesions, 17404 background peaks, 8.1s
+[01:16:08]   [14/22] edge_margin=1: 2 lesions, 18933 background peaks, 9.1s
+[01:16:17]   [15/22] edge_margin=2: 2 lesions, 19326 background peaks, 9.4s
+[01:16:26]   [16/22] edge_margin=4: 2 lesions, 18645 background peaks, 8.9s
+[01:16:34]   [17/22] normalization=volume: 2 lesions, 18515 background peaks, 8.1s
+[01:16:44]   [18/22] mode=volume: 2 lesions, 20344 background peaks, 9.7s
+[01:16:53]   [19/22] through_slice_blur_mm=1.0: 2 lesions, 15413 background peaks, 9.0s
+[01:17:02]   [20/22] through_slice_blur_mm=2.0: 2 lesions, 11718 background peaks, 8.7s
+[01:17:10]   [21/22] slice-edge-volume-norm: 2 lesions, 19122 background peaks, 8.5s
+[01:17:19]   [22/22] volume-3d-quantile: 2 lesions, 20281 background peaks, 8.6s
+[01:17:19]   subject done in 204s; elapsed 27m49s, about 41m44s left
+[01:17:19] [9/20] mIP_Data_swan_COG1900
+[01:17:19]   loaded in 0.4s: shape (328, 356, 176), spacing (0.47, 0.47, 0.8)
+[01:17:29]   [1/22] pipeline: 1 lesions, 21197 background peaks, 10.0s
+[01:17:38]   [2/22] radii=[2, 3]: 1 lesions, 23294 background peaks, 8.1s
+[01:17:47]   [3/22] radii=[3, 4, 6]: 1 lesions, 20867 background peaks, 9.2s
+[01:17:58]   [4/22] radii=[2, 3, 4, 6, 8]: 1 lesions, 20898 background peaks, 11.0s
+[01:18:08]   [5/22] alpha=1: 1 lesions, 19638 background peaks, 9.9s
+[01:18:19]   [6/22] alpha=3: 1 lesions, 22020 background peaks, 11.0s
+[01:18:30]   [7/22] alpha=4: 1 lesions, 22539 background peaks, 11.0s
+[01:18:39]   [8/22] blur_factor=0.0: 1 lesions, 20982 background peaks, 9.0s
+[01:18:49]   [9/22] blur_factor=0.2: 1 lesions, 21269 background peaks, 10.1s
+[01:18:58]   [10/22] blur_factor=0.3: 1 lesions, 18851 background peaks, 9.6s
+[01:19:08]   [11/22] gradient_quantile=0.1: 1 lesions, 20996 background peaks, 9.9s
+[01:19:18]   [12/22] gradient_quantile=0.2: 1 lesions, 20744 background peaks, 9.5s
+[01:19:27]   [13/22] gradient_quantile=0.4: 1 lesions, 19687 background peaks, 9.1s
+[01:19:37]   [14/22] edge_margin=1: 1 lesions, 21278 background peaks, 10.1s
+[01:19:47]   [15/22] edge_margin=2: 1 lesions, 21730 background peaks, 10.4s
+[01:19:57]   [16/22] edge_margin=4: 1 lesions, 21110 background peaks, 10.0s
+[01:20:07]   [17/22] normalization=volume: 1 lesions, 21675 background peaks, 9.5s
+[01:20:18]   [18/22] mode=volume: 1 lesions, 23875 background peaks, 11.2s
+[01:20:27]   [19/22] through_slice_blur_mm=1.0: 1 lesions, 16902 background peaks, 9.6s
+[01:20:37]   [20/22] through_slice_blur_mm=2.0: 1 lesions, 12752 background peaks, 9.5s
+[01:20:47]   [21/22] slice-edge-volume-norm: 1 lesions, 22082 background peaks, 9.7s
+[01:20:56]   [22/22] volume-3d-quantile: 1 lesions, 22462 background peaks, 9.7s
+[01:20:56]   subject done in 217s; elapsed 31m27s, about 38m26s left
+[01:20:56] [10/20] mIP_Data_swan_M028
+[01:20:57]   loaded in 0.3s: shape (299, 337, 163), spacing (0.47, 0.47, 0.8)
+[01:21:04]   [1/22] pipeline: 10 lesions, 15105 background peaks, 7.8s
+[01:21:10]   [2/22] radii=[2, 3]: 10 lesions, 16626 background peaks, 6.0s
+[01:21:17]   [3/22] radii=[3, 4, 6]: 10 lesions, 14618 background peaks, 6.5s
+[01:21:27]   [4/22] radii=[2, 3, 4, 6, 8]: 10 lesions, 14914 background peaks, 10.2s
+[01:21:36]   [5/22] alpha=1: 10 lesions, 14206 background peaks, 8.9s
+[01:21:46]   [6/22] alpha=3: 10 lesions, 15646 background peaks, 10.0s
+[01:21:55]   [7/22] alpha=4: 10 lesions, 15929 background peaks, 8.9s
+[01:22:02]   [8/22] blur_factor=0.0: 10 lesions, 14998 background peaks, 6.8s
+[01:22:10]   [9/22] blur_factor=0.2: 10 lesions, 15210 background peaks, 7.8s
+[01:22:17]   [10/22] blur_factor=0.3: 10 lesions, 13673 background peaks, 7.7s
+[01:22:25]   [11/22] gradient_quantile=0.1: 10 lesions, 15055 background peaks, 7.5s
+[01:22:33]   [12/22] gradient_quantile=0.2: 10 lesions, 14915 background peaks, 8.2s
+[01:22:40]   [13/22] gradient_quantile=0.4: 10 lesions, 14117 background peaks, 7.2s
+[01:22:48]   [14/22] edge_margin=1: 10 lesions, 15200 background peaks, 8.0s
+[01:22:56]   [15/22] edge_margin=2: 10 lesions, 15481 background peaks, 7.7s
+[01:23:05]   [16/22] edge_margin=4: 10 lesions, 14753 background peaks, 8.8s
+[01:23:12]   [17/22] normalization=volume: 10 lesions, 15019 background peaks, 7.2s
+[01:23:20]   [18/22] mode=volume: 10 lesions, 16343 background peaks, 8.3s
+[01:23:27]   [19/22] through_slice_blur_mm=1.0: 10 lesions, 12075 background peaks, 7.2s
+[01:23:35]   [20/22] through_slice_blur_mm=2.0: 10 lesions, 9186 background peaks, 8.2s
+[01:23:43]   [21/22] slice-edge-volume-norm: 10 lesions, 15598 background peaks, 7.5s
+[01:23:50]   [22/22] volume-3d-quantile: 10 lesions, 16406 background peaks, 7.5s
+[01:23:50]   subject done in 174s; elapsed 34m21s, about 34m21s left
+[01:23:50] [11/20] mIP_Data_swan_M085
+[01:23:51]   loaded in 0.4s: shape (297, 354, 181), spacing (0.47, 0.47, 0.8)
+[01:24:00]   [1/22] pipeline: 3 lesions, 19067 background peaks, 9.2s
+[01:24:08]   [2/22] radii=[2, 3]: 3 lesions, 20916 background peaks, 8.2s
+[01:24:17]   [3/22] radii=[3, 4, 6]: 3 lesions, 18484 background peaks, 8.5s
+[01:24:27]   [4/22] radii=[2, 3, 4, 6, 8]: 3 lesions, 18809 background peaks, 10.4s
+[01:24:36]   [5/22] alpha=1: 3 lesions, 17876 background peaks, 9.1s
+[01:24:47]   [6/22] alpha=3: 3 lesions, 19811 background peaks, 10.8s
+[01:24:57]   [7/22] alpha=4: 3 lesions, 20223 background peaks, 10.5s
+[01:25:06]   [8/22] blur_factor=0.0: 3 lesions, 18828 background peaks, 8.6s
+[01:25:16]   [9/22] blur_factor=0.2: 3 lesions, 19216 background peaks, 10.5s
+[01:25:26]   [10/22] blur_factor=0.3: 3 lesions, 17154 background peaks, 9.6s
+[01:25:35]   [11/22] gradient_quantile=0.1: 3 lesions, 18972 background peaks, 9.4s
+[01:25:45]   [12/22] gradient_quantile=0.2: 3 lesions, 18761 background peaks, 9.6s
+[01:25:54]   [13/22] gradient_quantile=0.4: 3 lesions, 17629 background peaks, 8.6s
+[01:26:03]   [14/22] edge_margin=1: 3 lesions, 19194 background peaks, 9.6s
+[01:26:13]   [15/22] edge_margin=2: 3 lesions, 19493 background peaks, 9.5s
+[01:26:23]   [16/22] edge_margin=4: 3 lesions, 18692 background peaks, 10.4s
+[01:26:32]   [17/22] normalization=volume: 3 lesions, 19995 background peaks, 8.8s
+[01:26:42]   [18/22] mode=volume: 3 lesions, 20792 background peaks, 10.3s
+[01:26:52]   [19/22] through_slice_blur_mm=1.0: 3 lesions, 15234 background peaks, 9.5s
+[01:27:01]   [20/22] through_slice_blur_mm=2.0: 3 lesions, 11391 background peaks, 8.9s
+[01:27:10]   [21/22] slice-edge-volume-norm: 3 lesions, 20545 background peaks, 9.3s
+[01:27:19]   [22/22] volume-3d-quantile: 3 lesions, 20845 background peaks, 9.2s
+[01:27:19]   subject done in 209s; elapsed 37m50s, about 30m57s left
+[01:27:19] [12/20] mIP_Data_swan_M089
+[01:27:19]   loaded in 0.4s: shape (307, 359, 173), spacing (0.47, 0.47, 0.8)
+[01:27:30]   [1/22] pipeline: 32 lesions, 17714 background peaks, 10.4s
+[01:27:38]   [2/22] radii=[2, 3]: 32 lesions, 19370 background peaks, 8.3s
+[01:27:46]   [3/22] radii=[3, 4, 6]: 32 lesions, 17255 background peaks, 7.8s
+[01:27:56]   [4/22] radii=[2, 3, 4, 6, 8]: 32 lesions, 17554 background peaks, 9.5s
+[01:28:05]   [5/22] alpha=1: 32 lesions, 16595 background peaks, 9.1s
+[01:28:15]   [6/22] alpha=3: 32 lesions, 18353 background peaks, 10.4s
+[01:28:25]   [7/22] alpha=4: 32 lesions, 18671 background peaks, 10.3s
+[01:28:34]   [8/22] blur_factor=0.0: 32 lesions, 17630 background peaks, 8.6s
+[01:28:43]   [9/22] blur_factor=0.2: 32 lesions, 17715 background peaks, 9.5s
+[01:28:53]   [10/22] blur_factor=0.3: 32 lesions, 15909 background peaks, 9.3s
+[01:29:02]   [11/22] gradient_quantile=0.1: 32 lesions, 17560 background peaks, 9.1s
+[01:29:11]   [12/22] gradient_quantile=0.2: 32 lesions, 17347 background peaks, 9.0s
+[01:29:19]   [13/22] gradient_quantile=0.4: 32 lesions, 16558 background peaks, 8.5s
+[01:29:29]   [14/22] edge_margin=1: 32 lesions, 17859 background peaks, 9.5s
+[01:29:38]   [15/22] edge_margin=2: 32 lesions, 18083 background peaks, 9.7s
+[01:29:48]   [16/22] edge_margin=4: 32 lesions, 17362 background peaks, 9.3s
+[01:29:56]   [17/22] normalization=volume: 32 lesions, 17999 background peaks, 8.6s
+[01:30:07]   [18/22] mode=volume: 32 lesions, 19165 background peaks, 10.3s
+[01:30:16]   [19/22] through_slice_blur_mm=1.0: 32 lesions, 14329 background peaks, 9.1s
+[01:30:25]   [20/22] through_slice_blur_mm=2.0: 32 lesions, 10880 background peaks, 8.8s
+[01:30:33]   [21/22] slice-edge-volume-norm: 32 lesions, 18281 background peaks, 8.7s
+[01:30:43]   [22/22] volume-3d-quantile: 32 lesions, 19372 background peaks, 9.4s
+[01:30:43]   subject done in 204s; elapsed 41m13s, about 27m29s left
+[01:30:43] [13/20] mIP_Data_swan_UWD_007_T0
+[01:30:43]   loaded in 0.4s: shape (313, 353, 168), spacing (0.47, 0.47, 0.8)
+[01:30:52]   [1/22] pipeline: 2 lesions, 18822 background peaks, 8.9s
+[01:30:59]   [2/22] radii=[2, 3]: 2 lesions, 20594 background peaks, 7.5s
+[01:31:07]   [3/22] radii=[3, 4, 6]: 2 lesions, 18266 background peaks, 8.1s
+[01:31:17]   [4/22] radii=[2, 3, 4, 6, 8]: 2 lesions, 18725 background peaks, 9.8s
+[01:31:26]   [5/22] alpha=1: 2 lesions, 17550 background peaks, 8.9s
+[01:31:36]   [6/22] alpha=3: 2 lesions, 19568 background peaks, 10.0s
+[01:31:46]   [7/22] alpha=4: 2 lesions, 19848 background peaks, 9.9s
+[01:31:54]   [8/22] blur_factor=0.0: 2 lesions, 18626 background peaks, 8.1s
+[01:32:03]   [9/22] blur_factor=0.2: 2 lesions, 19033 background peaks, 9.0s
+[01:32:12]   [10/22] blur_factor=0.3: 2 lesions, 17083 background peaks, 9.0s
+[01:32:21]   [11/22] gradient_quantile=0.1: 2 lesions, 18704 background peaks, 8.8s
+[01:32:29]   [12/22] gradient_quantile=0.2: 2 lesions, 18423 background peaks, 8.5s
+[01:32:38]   [13/22] gradient_quantile=0.4: 2 lesions, 17367 background peaks, 8.2s
+[01:32:47]   [14/22] edge_margin=1: 2 lesions, 18871 background peaks, 9.3s
+[01:32:56]   [15/22] edge_margin=2: 2 lesions, 19149 background peaks, 8.9s
+[01:33:04]   [16/22] edge_margin=4: 2 lesions, 18434 background peaks, 8.7s
+[01:33:13]   [17/22] normalization=volume: 2 lesions, 19778 background peaks, 8.7s
+[01:33:23]   [18/22] mode=volume: 2 lesions, 20584 background peaks, 9.7s
+[01:33:32]   [19/22] through_slice_blur_mm=1.0: 2 lesions, 15216 background peaks, 8.7s
+[01:33:40]   [20/22] through_slice_blur_mm=2.0: 2 lesions, 11623 background peaks, 8.3s
+[01:33:49]   [21/22] slice-edge-volume-norm: 2 lesions, 19316 background peaks, 9.1s
+[01:34:02]   [22/22] volume-3d-quantile: 2 lesions, 21412 background peaks, 12.8s
+[01:34:02]   subject done in 199s; elapsed 44m32s, about 23m59s left
+[01:34:02] [14/20] mIP_Data_swan_UWD_015_T0
+[01:34:02]   loaded in 0.5s: shape (304, 358, 167), spacing (0.47, 0.47, 0.8)
+[01:34:18]   [1/22] pipeline: 33 lesions, 16795 background peaks, 15.2s
+[01:34:25]   [2/22] radii=[2, 3]: 33 lesions, 18378 background peaks, 7.4s
+[01:34:33]   [3/22] radii=[3, 4, 6]: 33 lesions, 16306 background peaks, 8.2s
+[01:34:43]   [4/22] radii=[2, 3, 4, 6, 8]: 33 lesions, 16598 background peaks, 9.7s
+[01:34:53]   [5/22] alpha=1: 33 lesions, 15639 background peaks, 9.7s
+[01:35:10]   [6/22] alpha=3: 33 lesions, 17414 background peaks, 17.1s
+[01:35:21]   [7/22] alpha=4: 33 lesions, 17654 background peaks, 11.5s
+[01:35:31]   [8/22] blur_factor=0.0: 33 lesions, 16495 background peaks, 10.2s
+[01:35:43]   [9/22] blur_factor=0.2: 33 lesions, 16955 background peaks, 11.4s
+[01:35:54]   [10/22] blur_factor=0.3: 33 lesions, 15185 background peaks, 11.1s
+[01:36:04]   [11/22] gradient_quantile=0.1: 33 lesions, 16961 background peaks, 9.7s
+[01:36:13]   [12/22] gradient_quantile=0.2: 33 lesions, 16387 background peaks, 9.1s
+[01:36:21]   [13/22] gradient_quantile=0.4: 33 lesions, 15399 background peaks, 8.6s
+[01:36:30]   [14/22] edge_margin=1: 33 lesions, 16837 background peaks, 8.9s
+[01:36:41]   [15/22] edge_margin=2: 33 lesions, 17021 background peaks, 10.6s
+[01:36:50]   [16/22] edge_margin=4: 33 lesions, 16143 background peaks, 9.2s
+[01:36:59]   [17/22] normalization=volume: 33 lesions, 17275 background peaks, 9.0s
+[01:37:09]   [18/22] mode=volume: 33 lesions, 18092 background peaks, 9.6s
+[01:37:19]   [19/22] through_slice_blur_mm=1.0: 33 lesions, 13345 background peaks, 10.1s
+[01:37:27]   [20/22] through_slice_blur_mm=2.0: 33 lesions, 10004 background peaks, 8.7s
+[01:37:37]   [21/22] slice-edge-volume-norm: 33 lesions, 17703 background peaks, 9.1s
+[01:37:45]   [22/22] volume-3d-quantile: 33 lesions, 19022 background peaks, 8.7s
+[01:37:45]   subject done in 223s; elapsed 48m16s, about 20m41s left
+[01:37:45] [15/20] mIP_Data_swan_UWD_017_T0
+[01:37:46]   loaded in 0.4s: shape (292, 338, 166), spacing (0.47, 0.47, 0.8)
+[01:37:55]   [1/22] pipeline: 38 lesions, 15236 background peaks, 9.2s
+[01:38:02]   [2/22] radii=[2, 3]: 38 lesions, 16948 background peaks, 6.7s
+[01:38:09]   [3/22] radii=[3, 4, 6]: 38 lesions, 14897 background peaks, 7.6s
+[01:38:18]   [4/22] radii=[2, 3, 4, 6, 8]: 38 lesions, 15036 background peaks, 8.9s
+[01:38:27]   [5/22] alpha=1: 38 lesions, 14054 background peaks, 8.5s
+[01:38:36]   [6/22] alpha=3: 38 lesions, 16060 background peaks, 9.4s
+[01:38:45]   [7/22] alpha=4: 38 lesions, 16515 background peaks, 9.5s
+[01:38:53]   [8/22] blur_factor=0.0: 38 lesions, 15129 background peaks, 7.7s
+[01:39:02]   [9/22] blur_factor=0.2: 38 lesions, 15366 background peaks, 8.9s
+[01:39:11]   [10/22] blur_factor=0.3: 38 lesions, 13644 background peaks, 9.4s
+[01:39:20]   [11/22] gradient_quantile=0.1: 38 lesions, 15085 background peaks, 8.1s
+[01:39:28]   [12/22] gradient_quantile=0.2: 38 lesions, 14843 background peaks, 8.1s
+[01:39:35]   [13/22] gradient_quantile=0.4: 38 lesions, 13739 background peaks, 7.1s
+[01:39:44]   [14/22] edge_margin=1: 38 lesions, 15416 background peaks, 9.5s
+[01:39:53]   [15/22] edge_margin=2: 38 lesions, 15655 background peaks, 8.7s
+[01:40:01]   [16/22] edge_margin=4: 38 lesions, 15039 background peaks, 8.5s
+[01:40:09]   [17/22] normalization=volume: 38 lesions, 15592 background peaks, 7.8s
+[01:40:19]   [18/22] mode=volume: 38 lesions, 16801 background peaks, 9.3s
+[01:40:27]   [19/22] through_slice_blur_mm=1.0: 38 lesions, 12203 background peaks, 8.1s
+[01:40:35]   [20/22] through_slice_blur_mm=2.0: 38 lesions, 9391 background peaks, 8.0s
+[01:40:43]   [21/22] slice-edge-volume-norm: 38 lesions, 15973 background peaks, 8.2s
+[01:40:51]   [22/22] volume-3d-quantile: 38 lesions, 16414 background peaks, 7.9s
+[01:40:51]   subject done in 185s; elapsed 51m21s, about 17m07s left
+[01:40:51] [16/20] mIP_Data_swan_UWD_021_T0
+[01:40:51]   loaded in 0.5s: shape (311, 359, 167), spacing (0.47, 0.47, 0.8)
+[01:41:02]   [1/22] pipeline: 6 lesions, 18466 background peaks, 10.8s
+[01:41:10]   [2/22] radii=[2, 3]: 6 lesions, 20367 background peaks, 8.1s
+[01:41:19]   [3/22] radii=[3, 4, 6]: 6 lesions, 17851 background peaks, 9.0s
+[01:41:30]   [4/22] radii=[2, 3, 4, 6, 8]: 6 lesions, 18164 background peaks, 11.0s
+[01:41:41]   [5/22] alpha=1: 6 lesions, 17167 background peaks, 10.5s
+[01:41:52]   [6/22] alpha=3: 6 lesions, 19177 background peaks, 11.0s
+[01:42:02]   [7/22] alpha=4: 6 lesions, 19420 background peaks, 10.2s
+[01:42:14]   [8/22] blur_factor=0.0: 6 lesions, 18099 background peaks, 12.1s
+[01:42:29]   [9/22] blur_factor=0.2: 6 lesions, 18599 background peaks, 15.1s
+[01:42:42]   [10/22] blur_factor=0.3: 6 lesions, 16487 background peaks, 12.8s
+[01:42:54]   [11/22] gradient_quantile=0.1: 6 lesions, 18275 background peaks, 12.2s
+[01:43:09]   [12/22] gradient_quantile=0.2: 6 lesions, 17966 background peaks, 15.2s
+[01:43:18]   [13/22] gradient_quantile=0.4: 6 lesions, 16954 background peaks, 9.2s
+[01:43:28]   [14/22] edge_margin=1: 6 lesions, 18509 background peaks, 9.9s
+[01:43:38]   [15/22] edge_margin=2: 6 lesions, 18543 background peaks, 9.4s
+[01:43:49]   [16/22] edge_margin=4: 6 lesions, 17783 background peaks, 11.9s
+[01:43:59]   [17/22] normalization=volume: 6 lesions, 18941 background peaks, 9.3s
+[01:44:10]   [18/22] mode=volume: 6 lesions, 20155 background peaks, 11.0s
+[01:44:19]   [19/22] through_slice_blur_mm=1.0: 6 lesions, 14512 background peaks, 9.3s
+[01:44:30]   [20/22] through_slice_blur_mm=2.0: 6 lesions, 10830 background peaks, 11.0s
+[01:44:40]   [21/22] slice-edge-volume-norm: 6 lesions, 19046 background peaks, 9.8s
+[01:44:50]   [22/22] volume-3d-quantile: 6 lesions, 19984 background peaks, 10.2s
+[01:44:50]   subject done in 239s; elapsed 55m21s, about 13m50s left
+[01:44:50] [17/20] mIP_Data_swan_UWD_031_T0
+[01:44:50]   loaded in 0.4s: shape (405, 337, 163), spacing (0.47, 0.47, 0.8)
+[01:45:01]   [1/22] pipeline: 15 lesions, 15459 background peaks, 10.6s
+[01:45:11]   [2/22] radii=[2, 3]: 15 lesions, 16883 background peaks, 10.0s
+[01:45:21]   [3/22] radii=[3, 4, 6]: 15 lesions, 15065 background peaks, 9.5s
+[01:45:32]   [4/22] radii=[2, 3, 4, 6, 8]: 15 lesions, 15315 background peaks, 11.8s
+[01:45:43]   [5/22] alpha=1: 15 lesions, 14221 background peaks, 10.6s
+[01:45:57]   [6/22] alpha=3: 15 lesions, 16030 background peaks, 13.9s
+[01:46:09]   [7/22] alpha=4: 15 lesions, 16360 background peaks, 12.1s
+[01:46:18]   [8/22] blur_factor=0.0: 15 lesions, 15271 background peaks, 9.4s
+[01:46:29]   [9/22] blur_factor=0.2: 15 lesions, 15443 background peaks, 10.2s
+[01:46:40]   [10/22] blur_factor=0.3: 15 lesions, 13719 background peaks, 11.9s
+[01:46:51]   [11/22] gradient_quantile=0.1: 15 lesions, 15279 background peaks, 10.5s
+[01:47:01]   [12/22] gradient_quantile=0.2: 15 lesions, 14957 background peaks, 10.2s
+[01:47:11]   [13/22] gradient_quantile=0.4: 15 lesions, 13965 background peaks, 9.6s
+[01:47:23]   [14/22] edge_margin=1: 15 lesions, 15521 background peaks, 12.1s
+[01:47:34]   [15/22] edge_margin=2: 15 lesions, 15699 background peaks, 10.7s
+[01:47:44]   [16/22] edge_margin=4: 15 lesions, 15018 background peaks, 10.7s
+[01:47:54]   [17/22] normalization=volume: 15 lesions, 16196 background peaks, 9.8s
+[01:48:06]   [18/22] mode=volume: 15 lesions, 16770 background peaks, 12.2s
+[01:48:17]   [19/22] through_slice_blur_mm=1.0: 15 lesions, 12206 background peaks, 10.5s
+[01:48:27]   [20/22] through_slice_blur_mm=2.0: 15 lesions, 9158 background peaks, 10.3s
+[01:48:38]   [21/22] slice-edge-volume-norm: 15 lesions, 16323 background peaks, 10.8s
+[01:48:50]   [22/22] volume-3d-quantile: 15 lesions, 17175 background peaks, 11.8s
+[01:48:50]   subject done in 240s; elapsed 59m20s, about 10m28s left
+[01:48:50] [18/20] mIP_Data_swan_UWD_044_T0
+[01:48:50]   loaded in 0.3s: shape (292, 349, 166), spacing (0.47, 0.47, 0.8)
+[01:48:59]   [1/22] pipeline: 1 lesions, 15604 background peaks, 8.6s
+[01:49:06]   [2/22] radii=[2, 3]: 1 lesions, 17031 background peaks, 7.0s
+[01:49:13]   [3/22] radii=[3, 4, 6]: 1 lesions, 15322 background peaks, 7.8s
+[01:49:23]   [4/22] radii=[2, 3, 4, 6, 8]: 1 lesions, 15389 background peaks, 9.4s
+[01:49:33]   [5/22] alpha=1: 1 lesions, 14504 background peaks, 10.5s
+[01:49:43]   [6/22] alpha=3: 1 lesions, 16288 background peaks, 9.7s
+[01:49:53]   [7/22] alpha=4: 1 lesions, 16618 background peaks, 9.6s
+[01:50:01]   [8/22] blur_factor=0.0: 1 lesions, 15419 background peaks, 8.1s
+[01:50:09]   [9/22] blur_factor=0.2: 1 lesions, 15642 background peaks, 8.3s
+[01:50:20]   [10/22] blur_factor=0.3: 1 lesions, 14001 background peaks, 11.0s
+[01:50:30]   [11/22] gradient_quantile=0.1: 1 lesions, 15432 background peaks, 9.7s
+[01:50:38]   [12/22] gradient_quantile=0.2: 1 lesions, 15186 background peaks, 8.4s
+[01:50:45]   [13/22] gradient_quantile=0.4: 1 lesions, 14397 background peaks, 7.3s
+[01:50:54]   [14/22] edge_margin=1: 1 lesions, 15691 background peaks, 8.4s
+[01:51:02]   [15/22] edge_margin=2: 1 lesions, 16005 background peaks, 8.5s
+[01:51:11]   [16/22] edge_margin=4: 1 lesions, 15243 background peaks, 8.8s
+[01:51:20]   [17/22] normalization=volume: 1 lesions, 16105 background peaks, 8.6s
+[01:51:29]   [18/22] mode=volume: 1 lesions, 16921 background peaks, 9.4s
+[01:51:37]   [19/22] through_slice_blur_mm=1.0: 1 lesions, 12381 background peaks, 7.7s
+[01:51:46]   [20/22] through_slice_blur_mm=2.0: 1 lesions, 9425 background peaks, 9.6s
+[01:51:57]   [21/22] slice-edge-volume-norm: 1 lesions, 16363 background peaks, 10.8s
+[01:52:10]   [22/22] volume-3d-quantile: 1 lesions, 16776 background peaks, 12.5s
+[01:52:10]   subject done in 200s; elapsed 1h02m, about 6m57s left
+[01:52:10] [19/20] mIP_Data_swan_UWD_097_T0
+[01:52:10]   loaded in 0.4s: shape (302, 350, 164), spacing (0.47, 0.47, 0.8)
+[01:52:23]   [1/22] pipeline: 7 lesions, 17925 background peaks, 12.5s
+[01:52:30]   [2/22] radii=[2, 3]: 7 lesions, 19561 background peaks, 7.5s
+[01:52:38]   [3/22] radii=[3, 4, 6]: 7 lesions, 17466 background peaks, 8.4s
+[01:52:48]   [4/22] radii=[2, 3, 4, 6, 8]: 7 lesions, 17719 background peaks, 10.0s
+[01:52:58]   [5/22] alpha=1: 7 lesions, 16708 background peaks, 9.1s
+[01:53:09]   [6/22] alpha=3: 7 lesions, 18618 background peaks, 10.9s
+[01:53:20]   [7/22] alpha=4: 7 lesions, 18926 background peaks, 11.3s
+[01:53:29]   [8/22] blur_factor=0.0: 7 lesions, 17637 background peaks, 8.7s
+[01:53:38]   [9/22] blur_factor=0.2: 7 lesions, 18018 background peaks, 9.7s
+[01:53:47]   [10/22] blur_factor=0.3: 7 lesions, 16019 background peaks, 8.9s
+[01:53:58]   [11/22] gradient_quantile=0.1: 7 lesions, 17747 background peaks, 11.3s
+[01:54:07]   [12/22] gradient_quantile=0.2: 7 lesions, 17491 background peaks, 9.0s
+[01:54:16]   [13/22] gradient_quantile=0.4: 7 lesions, 16615 background peaks, 8.4s
+[01:54:26]   [14/22] edge_margin=1: 7 lesions, 18095 background peaks, 9.7s
+[01:54:36]   [15/22] edge_margin=2: 7 lesions, 18360 background peaks, 10.1s
+[01:54:47]   [16/22] edge_margin=4: 7 lesions, 17778 background peaks, 10.9s
+[01:54:56]   [17/22] normalization=volume: 7 lesions, 18245 background peaks, 9.2s
+[01:55:06]   [18/22] mode=volume: 7 lesions, 19459 background peaks, 10.4s
+[01:55:14]   [19/22] through_slice_blur_mm=1.0: 7 lesions, 14355 background peaks, 8.2s
+[01:55:25]   [20/22] through_slice_blur_mm=2.0: 7 lesions, 10944 background peaks, 10.5s
+[01:55:34]   [21/22] slice-edge-volume-norm: 7 lesions, 18389 background peaks, 9.0s
+[01:55:43]   [22/22] volume-3d-quantile: 7 lesions, 19756 background peaks, 9.3s
+[01:55:43]   subject done in 213s; elapsed 1h06m, about 3m29s left
+[01:55:43] [20/20] mIP_Data_swan_UWD_100_T0
+[01:55:44]   loaded in 0.5s: shape (317, 383, 168), spacing (0.47, 0.47, 0.8)
+[01:55:54]   [1/22] pipeline: 11 lesions, 19210 background peaks, 10.8s
+[01:56:04]   [2/22] radii=[2, 3]: 11 lesions, 21049 background peaks, 9.2s
+[01:56:14]   [3/22] radii=[3, 4, 6]: 11 lesions, 18738 background peaks, 10.4s
+[01:56:25]   [4/22] radii=[2, 3, 4, 6, 8]: 11 lesions, 19014 background peaks, 11.5s
+[01:56:36]   [5/22] alpha=1: 11 lesions, 17934 background peaks, 10.7s
+[01:56:49]   [6/22] alpha=3: 11 lesions, 20010 background peaks, 12.5s
+[01:57:01]   [7/22] alpha=4: 11 lesions, 20360 background peaks, 12.4s
+[01:57:11]   [8/22] blur_factor=0.0: 11 lesions, 19078 background peaks, 9.8s
+[01:57:22]   [9/22] blur_factor=0.2: 11 lesions, 19393 background peaks, 10.9s
+[01:57:33]   [10/22] blur_factor=0.3: 11 lesions, 17343 background peaks, 11.8s
+[01:57:44]   [11/22] gradient_quantile=0.1: 11 lesions, 19110 background peaks, 10.6s
+[01:57:54]   [12/22] gradient_quantile=0.2: 11 lesions, 18803 background peaks, 10.1s
+[01:58:04]   [13/22] gradient_quantile=0.4: 11 lesions, 17899 background peaks, 9.8s
+[01:58:16]   [14/22] edge_margin=1: 11 lesions, 19391 background peaks, 11.6s
+[01:58:27]   [15/22] edge_margin=2: 11 lesions, 19626 background peaks, 11.4s
+[01:58:45]   [16/22] edge_margin=4: 11 lesions, 18930 background peaks, 17.6s
+[01:58:57]   [17/22] normalization=volume: 11 lesions, 19523 background peaks, 12.8s
+[01:59:13]   [18/22] mode=volume: 11 lesions, 20952 background peaks, 15.9s
+[01:59:27]   [19/22] through_slice_blur_mm=1.0: 11 lesions, 15495 background peaks, 13.6s
+[01:59:40]   [20/22] through_slice_blur_mm=2.0: 11 lesions, 11672 background peaks, 12.6s
+[01:59:50]   [21/22] slice-edge-volume-norm: 11 lesions, 19840 background peaks, 10.4s
+[02:00:03]   [22/22] volume-3d-quantile: 11 lesions, 20739 background peaks, 13.4s
+[02:00:03]   subject done in 260s; elapsed 1h10m, about 0s left
+
+variant                      mean_auc    recall@5   recall@20     seconds
+slice-edge-volume-norm          0.960       0.232       0.396     185.280
+through_slice_blur_mm=2.0       0.955       0.215       0.393     188.360
+through_slice_blur_mm=1.0       0.955       0.218       0.396     182.220
+edge_margin=2                   0.953       0.245       0.423     197.010
+normalization=volume            0.950       0.198       0.346     181.350
+blur_factor=0.3                 0.950       0.074       0.205     197.700
+blur_factor=0.2                 0.947       0.101       0.238     202.860
+volume-3d-quantile              0.944       0.315       0.477     194.690
+edge_margin=4                   0.943       0.198       0.342     200.010
+edge_margin=1                   0.941       0.181       0.292     194.940
+radii=[2, 3]                    0.941       0.131       0.218     157.080
+pipeline                        0.937       0.134       0.218     199.280
+radii=[2, 3, 4, 6, 8]           0.936       0.134       0.218     208.770
+alpha=3                         0.935       0.161       0.235     219.110
+gradient_quantile=0.2           0.935       0.128       0.218     189.070
+gradient_quantile=0.1           0.934       0.128       0.218     192.770
+gradient_quantile=0.4           0.934       0.131       0.215     169.560
+alpha=4                         0.932       0.151       0.245     211.680
+mode=volume                     0.931       0.242       0.393     212.490
+blur_factor=0.0                 0.929       0.121       0.215     182.170
+alpha=1                         0.925       0.081       0.181     191.030
+radii=[3, 4, 6]                 0.892       0.054       0.141     168.770
+
+[02:00:03] wrote experiments/frst/results/results.csv
+[02:00:03] log: experiments/frst/results/run.log
