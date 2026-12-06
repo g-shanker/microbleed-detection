@@ -7,7 +7,8 @@
 dataset_dir = "/path/to/indexed/and/preprocessed/dataset"
 output_dir = "experiments/frst/results"
 
-# Each FRST variant is computed for every subject, so start small.
+# Each FRST variant is computed for every subject, so start small. Finished
+# scores are cached in output_dir, so a stopped run resumes when rerun.
 max_subjects = 20
 seed = 0
 
@@ -30,6 +31,7 @@ sweep_mode = "one_at_a_time"
 radii = [[2, 3, 4], [3, 4, 6], [2, 3, 4, 6, 8]]
 alpha = [1, 3, 4]
 blur_factor = [0.0, 0.2, 0.3]
+pre_blur_sigma = [1.0, 2.0]
 gradient_quantile = [0.1, 0.2, 0.4]
 edge_margin = [1, 2, 4]
 normalization = ["volume"]

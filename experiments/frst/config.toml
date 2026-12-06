@@ -1,0 +1,72 @@
+# Example FRST experiment. Copy to experiments/frst/config.toml and edit.
+# Run: uv run python -m experiments.frst.run --config experiments/frst/config.toml
+# Add --dry-run to list the variants without computing anything.
+
+# Preprocessed dataset (the one `microbleednet preprocess` produced). Only
+# subjects with a lesion mask are used, and only their unaugmented variant.
+dataset_dir = "/mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/gouri/microbleed-data/datasets/mIP-no-noise-frst-preblurred"
+output_dir = "experiments/frst/results-preblur"
+
+# Each FRST variant is computed for every subject, so start small.
+max_subjects = 20
+seed = 42
+
+# Scoring (see the README in this directory).
+lesion_margin = 1       # voxels a lesion is widened by before taking its peak
+exclusion_radius = 4    # voxels around lesions that hold no background peaks
+peak_min_distance = 3   # minimum voxel distance between background peaks
+recall_at = [5, 20]
+
+# "one_at_a_time" changes one swept field at a time from the base;
+# "grid" tries every combination of the swept values.
+sweep_mode = "grid"
+
+# Fields every swept variant starts from. Empty means the pipeline's FRST.
+# The unmodified pipeline FRST is always evaluated as the "pipeline" reference.
+[base]
+radii = [2, 3]
+normalization= "volume"
+edge_margin = 2
+
+# FrstSpec fields (see variants.py) mapped to the values to try.
+[sweep]
+pre_blur_sigma = [0.0, 0.5, 1.0, 1.5, 2.0]
+mode = ["slice", "volume"]
+
+# Hand-written combinations; "name" is optional.
+[[variants]]
+name = "round1-slice-edge-volume-norm"
+radii = [2, 3, 4, 6]
+
+[[variants]]
+name = "round1-volume-3d-quantile"
+radii = [2, 3, 4, 6]
+mode = "volume"
+edge_margin = 0
+gradient_quantile = 0.2
+
+[[variants]]
+name = "blur1.0-radii-2-3-4-6"
+pre_blur_sigma = 1.0
+radii = [2, 3, 4, 6]
+
+[[variants]]
+name = "blur1.0-quantile0.2"
+pre_blur_sigma = 1.0
+gradient_quantile = 0.2
+
+[[variants]]
+name = "blur1.0-3d-quantile0.2"
+pre_blur_sigma = 1.0
+mode = "volume"
+gradient_quantile = 0.2
+
+[[variants]]
+name = "blur1.5-edge4"
+pre_blur_sigma = 1.5
+edge_margin = 4
+
+[[variants]]
+name = "blur1.0-thorugh-slice1mm"
+pre_blur_sigma = 1.0
+through_slice_blur_mm = 1.0

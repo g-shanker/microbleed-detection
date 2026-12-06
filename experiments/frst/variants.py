@@ -1,7 +1,8 @@
 """A configurable FRST for comparing variants against the pipeline's FRST.
 
 ``FrstSpec()`` with default values reproduces ``microbleednet.core.transforms.frst``
-(slice-wise 2D voting, per-slice normalization, every nonzero gradient votes).
+(slice-wise 2D voting, per-slice normalization, every nonzero gradient votes,
+no blur before the gradients).
 Every other field is an experimental modification of that baseline.
 """
 
@@ -27,6 +28,16 @@ class FrstSpec(BaseModel):
         description=(
             "'slice' votes independently in every axial slice. 'volume' votes in "
             "3D using physical voxel spacing, so thick slices vote less far."
+        ),
+    )
+    pre_blur_sigma: float = Field(
+        default=0.0,
+        ge=0,
+        description=(
+            "Gaussian sigma, in in-plane voxels, of a blur applied to the volume "
+            "before the gradients are taken. 'slice' mode blurs each slice on "
+            "its own; 'volume' mode blurs in 3D over the same physical size. "
+            "0 disables it."
         ),
     )
     radii: tuple[int, ...] = Field(
@@ -90,6 +101,10 @@ def apply(
     # Voxels per in-plane voxel of radius along each axis.
     scale = (1.0, 1.0, in_plane / float(spacing[2]) if is_volume else 0.0)
     steps = tuple(float(spacing[axis]) if is_volume else 1.0 for axis in axes)
+
+    if spec.pre_blur_sigma > 0:
+        sigma = spec.pre_blur_sigma
+        data = gaussian_filter(data, (sigma, sigma, sigma * scale[2]), mode="nearest")
 
     gradients = np.stack(cast(list[np.ndarray], np.gradient(data, *steps, axis=axes)))
     magnitude = np.sqrt((gradients**2).sum(axis=0))

@@ -3,6 +3,7 @@ from typing import Literal, cast
 import numpy as np
 import pytest
 from pydantic import ValidationError
+from scipy.ndimage import gaussian_filter
 
 from experiments.frst import variants
 from experiments.frst.variants import BASELINE, FrstSpec
@@ -57,7 +58,13 @@ def test_constant_volume_has_no_voters_and_a_zero_response() -> None:
 
 @pytest.mark.parametrize(
     "overrides",
-    [{"radii": ()}, {"gradient_quantile": 1.0}, {"alpha": 0}, {"unknown": 1}],
+    [
+        {"radii": ()},
+        {"gradient_quantile": 1.0},
+        {"alpha": 0},
+        {"pre_blur_sigma": -1},
+        {"unknown": 1},
+    ],
 )
 def test_spec_rejects_invalid_values(overrides: dict) -> None:
     with pytest.raises(ValidationError):
@@ -103,6 +110,30 @@ def test_volume_normalization_divides_by_the_global_maximum() -> None:
     tensor = np.array([[[2.0, 4.0]]])
 
     np.testing.assert_allclose(variants._normalize(tensor, "volume"), [[[0.5, 1.0]]])
+
+
+def test_pre_blur_filters_the_volume_before_the_gradients() -> None:
+    volume = np.random.default_rng(2).random((30, 30, 3)).astype(np.float32)
+    mask = full_mask(volume)
+    blurred = gaussian_filter(volume, (1.5, 1.5, 0), mode="nearest")
+
+    actual = variants.apply(volume, mask, (1, 1, 1), FrstSpec(pre_blur_sigma=1.5))
+
+    expected = variants.apply(blurred, mask, (1, 1, 1), BASELINE)
+    np.testing.assert_allclose(actual, expected, atol=1e-5)
+    assert not np.allclose(actual, variants.apply(volume, mask, (1, 1, 1), BASELINE))
+
+
+def test_pre_blur_crosses_slices_only_in_volume_mode() -> None:
+    volume = disc_stack(slices=slice(2, 3))
+    mask = full_mask(volume)
+
+    def neighbour_votes(mode: Literal["slice", "volume"]) -> float:
+        spec = FrstSpec(mode=mode, radii=(4,), pre_blur_sigma=1.0)
+        return float(variants.apply(volume, mask, (1, 1, 1), spec)[:, :, 1].max())
+
+    assert neighbour_votes("slice") == 0
+    assert neighbour_votes("volume") > 0
 
 
 def test_through_slice_blur_spreads_the_response_to_neighbouring_slices() -> None:

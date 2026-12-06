@@ -1,0 +1,330 @@
+{
+  "pipeline": {
+    "mode": "slice",
+    "radii": [
+      2,
+      3,
+      4,
+      6
+    ],
+    "alpha": 2.0,
+    "blur_factor": 0.1,
+    "gradient_quantile": 0.0,
+    "edge_margin": 0,
+    "normalization": "slice",
+    "through_slice_blur_mm": 0.0
+  },
+  "radii=[2, 3]": {
+    "mode": "slice",
+    "radii": [
+      2,
+      3
+    ],
+    "alpha": 2.0,
+    "blur_factor": 0.1,
+    "gradient_quantile": 0.0,
+    "edge_margin": 0,
+    "normalization": "slice",
+    "through_slice_blur_mm": 0.0
+  },
+  "radii=[3, 4, 6]": {
+    "mode": "slice",
+    "radii": [
+      3,
+      4,
+      6
+    ],
+    "alpha": 2.0,
+    "blur_factor": 0.1,
+    "gradient_quantile": 0.0,
+    "edge_margin": 0,
+    "normalization": "slice",
+    "through_slice_blur_mm": 0.0
+  },
+  "radii=[2, 3, 4, 6, 8]": {
+    "mode": "slice",
+    "radii": [
+      2,
+      3,
+      4,
+      6,
+      8
+    ],
+    "alpha": 2.0,
+    "blur_factor": 0.1,
+    "gradient_quantile": 0.0,
+    "edge_margin": 0,
+    "normalization": "slice",
+    "through_slice_blur_mm": 0.0
+  },
+  "alpha=1": {
+    "mode": "slice",
+    "radii": [
+      2,
+      3,
+      4,
+      6
+    ],
+    "alpha": 1.0,
+    "blur_factor": 0.1,
+    "gradient_quantile": 0.0,
+    "edge_margin": 0,
+    "normalization": "slice",
+    "through_slice_blur_mm": 0.0
+  },
+  "alpha=3": {
+    "mode": "slice",
+    "radii": [
+      2,
+      3,
+      4,
+      6
+    ],
+    "alpha": 3.0,
+    "blur_factor": 0.1,
+    "gradient_quantile": 0.0,
+    "edge_margin": 0,
+    "normalization": "slice",
+    "through_slice_blur_mm": 0.0
+  },
+  "alpha=4": {
+    "mode": "slice",
+    "radii": [
+      2,
+      3,
+      4,
+      6
+    ],
+    "alpha": 4.0,
+    "blur_factor": 0.1,
+    "gradient_quantile": 0.0,
+    "edge_margin": 0,
+    "normalization": "slice",
+    "through_slice_blur_mm": 0.0
+  },
+  "blur_factor=0.0": {
+    "mode": "slice",
+    "radii": [
+      2,
+      3,
+      4,
+      6
+    ],
+    "alpha": 2.0,
+    "blur_factor": 0.0,
+    "gradient_quantile": 0.0,
+    "edge_margin": 0,
+    "normalization": "slice",
+    "through_slice_blur_mm": 0.0
+  },
+  "blur_factor=0.2": {
+    "mode": "slice",
+    "radii": [
+      2,
+      3,
+      4,
+      6
+    ],
+    "alpha": 2.0,
+    "blur_factor": 0.2,
+    "gradient_quantile": 0.0,
+    "edge_margin": 0,
+    "normalization": "slice",
+    "through_slice_blur_mm": 0.0
+  },
+  "blur_factor=0.3": {
+    "mode": "slice",
+    "radii": [
+      2,
+      3,
+      4,
+      6
+    ],
+    "alpha": 2.0,
+    "blur_factor": 0.3,
+    "gradient_quantile": 0.0,
+    "edge_margin": 0,
+    "normalization": "slice",
+    "through_slice_blur_mm": 0.0
+  },
+  "gradient_quantile=0.1": {
+    "mode": "slice",
+    "radii": [
+      2,
+      3,
+      4,
+      6
+    ],
+    "alpha": 2.0,
+    "blur_factor": 0.1,
+    "gradient_quantile": 0.1,
+    "edge_margin": 0,
+    "normalization": "slice",
+    "through_slice_blur_mm": 0.0
+  },
+  "gradient_quantile=0.2": {
+    "mode": "slice",
+    "radii": [
+      2,
+      3,
+      4,
+      6
+    ],
+    "alpha": 2.0,
+    "blur_factor": 0.1,
+    "gradient_quantile": 0.2,
+    "edge_margin": 0,
+    "normalization": "slice",
+    "through_slice_blur_mm": 0.0
+  },
+  "gradient_quantile=0.4": {
+    "mode": "slice",
+    "radii": [
+      2,
+      3,
+      4,
+      6
+    ],
+    "alpha": 2.0,
+    "blur_factor": 0.1,
+    "gradient_quantile": 0.4,
+    "edge_margin": 0,
+    "normalization": "slice",
+    "through_slice_blur_mm": 0.0
+  },
+  "edge_margin=1": {
+    "mode": "slice",
+    "radii": [
+      2,
+      3,
+      4,
+      6
+    ],
+    "alpha": 2.0,
+    "blur_factor": 0.1,
+    "gradient_quantile": 0.0,
+    "edge_margin": 1,
+    "normalization": "slice",
+    "through_slice_blur_mm": 0.0
+  },
+  "edge_margin=2": {
+    "mode": "slice",
+    "radii": [
+      2,
+      3,
+      4,
+      6
+    ],
+    "alpha": 2.0,
+    "blur_factor": 0.1,
+    "gradient_quantile": 0.0,
+    "edge_margin": 2,
+    "normalization": "slice",
+    "through_slice_blur_mm": 0.0
+  },
+  "edge_margin=4": {
+    "mode": "slice",
+    "radii": [
+      2,
+      3,
+      4,
+      6
+    ],
+    "alpha": 2.0,
+    "blur_factor": 0.1,
+    "gradient_quantile": 0.0,
+    "edge_margin": 4,
+    "normalization": "slice",
+    "through_slice_blur_mm": 0.0
+  },
+  "normalization=volume": {
+    "mode": "slice",
+    "radii": [
+      2,
+      3,
+      4,
+      6
+    ],
+    "alpha": 2.0,
+    "blur_factor": 0.1,
+    "gradient_quantile": 0.0,
+    "edge_margin": 0,
+    "normalization": "volume",
+    "through_slice_blur_mm": 0.0
+  },
+  "mode=volume": {
+    "mode": "volume",
+    "radii": [
+      2,
+      3,
+      4,
+      6
+    ],
+    "alpha": 2.0,
+    "blur_factor": 0.1,
+    "gradient_quantile": 0.0,
+    "edge_margin": 0,
+    "normalization": "slice",
+    "through_slice_blur_mm": 0.0
+  },
+  "through_slice_blur_mm=1.0": {
+    "mode": "slice",
+    "radii": [
+      2,
+      3,
+      4,
+      6
+    ],
+    "alpha": 2.0,
+    "blur_factor": 0.1,
+    "gradient_quantile": 0.0,
+    "edge_margin": 0,
+    "normalization": "slice",
+    "through_slice_blur_mm": 1.0
+  },
+  "through_slice_blur_mm=2.0": {
+    "mode": "slice",
+    "radii": [
+      2,
+      3,
+      4,
+      6
+    ],
+    "alpha": 2.0,
+    "blur_factor": 0.1,
+    "gradient_quantile": 0.0,
+    "edge_margin": 0,
+    "normalization": "slice",
+    "through_slice_blur_mm": 2.0
+  },
+  "slice-edge-volume-norm": {
+    "mode": "slice",
+    "radii": [
+      2,
+      3,
+      4,
+      6
+    ],
+    "alpha": 2.0,
+    "blur_factor": 0.1,
+    "gradient_quantile": 0.0,
+    "edge_margin": 2,
+    "normalization": "volume",
+    "through_slice_blur_mm": 0.0
+  },
+  "volume-3d-quantile": {
+    "mode": "volume",
+    "radii": [
+      2,
+      3,
+      4,
+      6
+    ],
+    "alpha": 2.0,
+    "blur_factor": 0.1,
+    "gradient_quantile": 0.2,
+    "edge_margin": 0,
+    "normalization": "volume",
+    "through_slice_blur_mm": 0.0
+  }
+}

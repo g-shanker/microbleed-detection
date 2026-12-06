@@ -2,53 +2,15 @@ import csv
 import json
 from pathlib import Path
 
-import nibabel as nib
-import numpy as np
 import pytest
 
 from experiments.frst import run
+from experiments.frst.tests.support import make_subject
 from microbleednet.orchestration.layouts import DatasetLayout
 from microbleednet.orchestration.manifests import (
     ManifestStatus,
     PreprocessedDatasetManifest,
-    PreprocessedSubject,
-    PreprocessedVariant,
 )
-
-SHAPE = (24, 24, 4)
-
-
-def save(path: Path, array: np.ndarray) -> str:
-    nib.save(nib.Nifti1Image(array, np.eye(4)), path)
-    return str(path)
-
-
-def make_subject(directory: Path, subject_id: str, *, with_mask: bool = True):
-    x, y = np.meshgrid(np.arange(SHAPE[0]), np.arange(SHAPE[1]), indexing="ij")
-    disc = ((x - 12) ** 2 + (y - 12) ** 2 <= 9).astype(np.float32)
-    volume = np.broadcast_to(disc[:, :, None], SHAPE).astype(np.float32)
-    lesion = np.zeros(SHAPE, dtype=np.uint8)
-    lesion[12, 12, :] = 1
-    volume_path = save(directory / f"{subject_id}-volume.nii.gz", volume)
-    return PreprocessedSubject(
-        subject_id=subject_id,
-        original_volume_path=volume_path,
-        brain_mask_path=save(
-            directory / f"{subject_id}-brain.nii.gz", np.ones(SHAPE, dtype=np.uint8)
-        ),
-        bounding_box=((0, 1), (0, 1), (0, 1)),
-        variants=[
-            PreprocessedVariant(
-                volume_path=volume_path,
-                mask_path=(
-                    save(directory / f"{subject_id}-mask.nii.gz", lesion)
-                    if with_mask
-                    else None
-                ),
-                frst_path=volume_path,
-            )
-        ],
-    )
 
 
 @pytest.fixture
@@ -155,6 +117,93 @@ def test_main_logs_the_traceback_when_the_run_fails(
 
     log = (tmp_path / "results" / "run.log").read_text()
     assert "FAILED" in log and "RuntimeError: boom" in log
+
+
+@pytest.fixture
+def frst_calls(monkeypatch: pytest.MonkeyPatch) -> list[run.variants.FrstSpec]:
+    """Record the spec of every FRST that is actually computed."""
+    calls: list[run.variants.FrstSpec] = []
+    original = run.variants.apply
+
+    def counting(volume, brain, spacing, spec):
+        calls.append(spec)
+        return original(volume, brain, spacing, spec)
+
+    monkeypatch.setattr(run.variants, "apply", counting)
+    return calls
+
+
+def test_a_rerun_loads_every_score_from_the_cache(
+    tmp_path: Path, dataset: Path, frst_calls: list
+) -> None:
+    config = write_config(tmp_path, dataset, "[sweep]\nalpha = [3]\n")
+    run.main(["--config", str(config)])
+    first = (tmp_path / "results" / "results.csv").read_text()
+    assert len(frst_calls) == 4
+
+    frst_calls.clear()
+    assert run.main(["--config", str(config)]) == 0
+
+    assert frst_calls == []
+    assert (tmp_path / "results" / "results.csv").read_text() == first
+    log = (tmp_path / "results" / "run.log").read_text()
+    assert "cache: 4 of 4 scores already computed; 0 of 2 subjects need work" in log
+    assert "all 2 variants cached" in log
+
+
+def test_an_interrupted_run_resumes_where_it_stopped(
+    tmp_path: Path, dataset: Path, monkeypatch: pytest.MonkeyPatch, frst_calls: list
+) -> None:
+    config = write_config(tmp_path, dataset, "[sweep]\nalpha = [3]\n")
+    computing = run.variants.apply
+
+    def interrupt_on_third_call(volume, brain, spacing, spec):
+        if len(frst_calls) == 2:
+            raise KeyboardInterrupt
+        return computing(volume, brain, spacing, spec)
+
+    monkeypatch.setattr(run.variants, "apply", interrupt_on_third_call)
+    with pytest.raises(KeyboardInterrupt):
+        run.main(["--config", str(config)])
+    assert not (tmp_path / "results" / "results.csv").exists()
+    assert "INTERRUPTED" in (tmp_path / "results" / "run.log").read_text()
+
+    monkeypatch.setattr(run.variants, "apply", computing)
+    frst_calls.clear()
+    assert run.main(["--config", str(config)]) == 0
+
+    # Subject "a" was finished before the interruption; only "b" is computed.
+    assert len(frst_calls) == 2
+    with (tmp_path / "results" / "results.csv").open() as file:
+        assert all(row["subjects"] == "2" for row in csv.DictReader(file))
+
+
+def test_a_variant_added_later_is_the_only_one_computed(
+    tmp_path: Path, dataset: Path, frst_calls: list
+) -> None:
+    run.main(
+        ["--config", str(write_config(tmp_path, dataset, "[sweep]\nalpha = [3]\n"))]
+    )
+    frst_calls.clear()
+
+    config = write_config(tmp_path, dataset, "[sweep]\nalpha = [3, 4]\n")
+    assert run.main(["--config", str(config)]) == 0
+
+    assert [spec.alpha for spec in frst_calls] == [4, 4]
+    log = (tmp_path / "results" / "run.log").read_text()
+    assert "alpha=3: 1 lesions, " in log and "cached, originally" in log
+
+
+def test_changed_scoring_settings_do_not_reuse_cached_scores(
+    tmp_path: Path, dataset: Path, frst_calls: list
+) -> None:
+    run.main(["--config", str(write_config(tmp_path, dataset))])
+    frst_calls.clear()
+
+    config = write_config(tmp_path, dataset, "exclusion_radius = 6\n")
+    assert run.main(["--config", str(config)]) == 0
+
+    assert len(frst_calls) == 2
 
 
 def test_dry_run_lists_variants_without_computing(
