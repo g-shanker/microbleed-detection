@@ -1,0 +1,447 @@
+=== run started 2026-12-06 18:14:38 ===
+[18:14:38] dataset: /mnt/a4ef64ea-1b6b-4423-b1d2-4794d2e97289/gouri/microbleed-data/datasets/mIP-no-noise-frst-preblurred
+[18:14:38] variants: 18; subjects: 20
+[18:14:38] cache: 0 of 360 scores already computed; 20 of 20 subjects need work
+[18:14:38] [1/20] mIP_Data_swan_COG0432
+[18:14:38]   loaded in 0.5s: shape (320, 348, 168), spacing (0.47, 0.47, 0.8)
+[18:14:47]   [1/18] pipeline: 3 lesions, 17607 background peaks, 8.6s
+[18:14:54]   [2/18] base: 3 lesions, 19779 background peaks, 6.7s
+[18:15:01]   [3/18] pre_blur_sigma=0.0,mode=volume: 3 lesions, 22110 background peaks, 7.4s
+[18:15:07]   [4/18] pre_blur_sigma=0.5,mode=slice: 3 lesions, 19417 background peaks, 6.2s
+[18:15:14]   [5/18] pre_blur_sigma=0.5,mode=volume: 3 lesions, 21820 background peaks, 6.7s
+[18:15:20]   [6/18] pre_blur_sigma=1.0,mode=slice: 3 lesions, 17675 background peaks, 6.0s
+[18:15:26]   [7/18] pre_blur_sigma=1.0,mode=volume: 3 lesions, 19003 background peaks, 6.4s
+[18:15:32]   [8/18] pre_blur_sigma=1.5,mode=slice: 3 lesions, 16183 background peaks, 5.9s
+[18:15:38]   [9/18] pre_blur_sigma=1.5,mode=volume: 3 lesions, 15230 background peaks, 6.2s
+[18:15:44]   [10/18] pre_blur_sigma=2.0,mode=slice: 3 lesions, 14246 background peaks, 5.7s
+[18:15:50]   [11/18] pre_blur_sigma=2.0,mode=volume: 3 lesions, 11768 background peaks, 6.0s
+[18:15:58]   [12/18] round1-slice-edge-volume-norm: 3 lesions, 17614 background peaks, 7.9s
+[18:16:06]   [13/18] round1-volume-3d-quantile: 3 lesions, 19042 background peaks, 8.4s
+[18:16:14]   [14/18] blur1.0-radii-2-3-4-6: 3 lesions, 16174 background peaks, 7.2s
+[18:16:20]   [15/18] blur1.0-quantile0.2: 3 lesions, 17370 background peaks, 5.9s
+[18:16:26]   [16/18] blur1.0-3d-quantile0.2: 3 lesions, 18412 background peaks, 6.3s
+[18:16:32]   [17/18] blur1.5-edge4: 3 lesions, 15693 background peaks, 5.8s
+[18:16:37]   [18/18] blur1.0-thorugh-slice1mm: 3 lesions, 14347 background peaks, 5.7s
+[18:16:37]   subject done in 120s; about 37m50s left
+[18:16:37] [2/20] mIP_Data_swan_COG0894
+[18:16:38]   loaded in 0.3s: shape (293, 360, 158), spacing (0.47, 0.47, 0.8)
+[18:16:44]   [1/18] pipeline: 5 lesions, 16169 background peaks, 6.6s
+[18:16:50]   [2/18] base: 5 lesions, 17945 background peaks, 5.5s
+[18:16:56]   [3/18] pre_blur_sigma=0.0,mode=volume: 5 lesions, 20192 background peaks, 6.0s
+[18:17:01]   [4/18] pre_blur_sigma=0.5,mode=slice: 5 lesions, 17570 background peaks, 5.1s
+[18:17:06]   [5/18] pre_blur_sigma=0.5,mode=volume: 5 lesions, 19690 background peaks, 5.6s
+[18:17:11]   [6/18] pre_blur_sigma=1.0,mode=slice: 5 lesions, 16584 background peaks, 4.9s
+[18:17:17]   [7/18] pre_blur_sigma=1.0,mode=volume: 5 lesions, 18081 background peaks, 5.4s
+[18:17:22]   [8/18] pre_blur_sigma=1.5,mode=slice: 5 lesions, 15248 background peaks, 5.0s
+[18:17:27]   [9/18] pre_blur_sigma=1.5,mode=volume: 5 lesions, 14724 background peaks, 5.2s
+[18:17:32]   [10/18] pre_blur_sigma=2.0,mode=slice: 5 lesions, 13421 background peaks, 4.9s
+[18:17:37]   [11/18] pre_blur_sigma=2.0,mode=volume: 5 lesions, 11322 background peaks, 5.1s
+[18:17:43]   [12/18] round1-slice-edge-volume-norm: 5 lesions, 16935 background peaks, 6.5s
+[18:17:50]   [13/18] round1-volume-3d-quantile: 5 lesions, 16615 background peaks, 6.6s
+[18:17:56]   [14/18] blur1.0-radii-2-3-4-6: 5 lesions, 15538 background peaks, 6.1s
+[18:18:01]   [15/18] blur1.0-quantile0.2: 5 lesions, 16182 background peaks, 4.9s
+[18:18:06]   [16/18] blur1.0-3d-quantile0.2: 5 lesions, 17281 background peaks, 5.4s
+[18:18:11]   [17/18] blur1.5-edge4: 5 lesions, 14879 background peaks, 4.8s
+[18:18:16]   [18/18] blur1.0-thorugh-slice1mm: 5 lesions, 13456 background peaks, 4.8s
+[18:18:16]   subject done in 99s; about 32m43s left
+[18:18:16] [3/20] mIP_Data_swan_COG1150
+[18:18:16]   loaded in 0.4s: shape (309, 367, 168), spacing (0.47, 0.47, 0.8)
+[18:18:25]   [1/18] pipeline: 26 lesions, 17757 background peaks, 8.1s
+[18:18:31]   [2/18] base: 26 lesions, 19950 background peaks, 6.7s
+[18:18:39]   [3/18] pre_blur_sigma=0.0,mode=volume: 26 lesions, 22148 background peaks, 7.2s
+[18:18:45]   [4/18] pre_blur_sigma=0.5,mode=slice: 26 lesions, 19186 background peaks, 6.1s
+[18:18:51]   [5/18] pre_blur_sigma=0.5,mode=volume: 26 lesions, 21905 background peaks, 6.8s
+[18:18:57]   [6/18] pre_blur_sigma=1.0,mode=slice: 26 lesions, 17911 background peaks, 6.0s
+[18:19:04]   [7/18] pre_blur_sigma=1.0,mode=volume: 26 lesions, 19524 background peaks, 6.7s
+[18:19:10]   [8/18] pre_blur_sigma=1.5,mode=slice: 26 lesions, 16044 background peaks, 5.9s
+[18:19:16]   [9/18] pre_blur_sigma=1.5,mode=volume: 26 lesions, 15437 background peaks, 6.3s
+[18:19:22]   [10/18] pre_blur_sigma=2.0,mode=slice: 26 lesions, 14191 background peaks, 5.7s
+[18:19:28]   [11/18] pre_blur_sigma=2.0,mode=volume: 26 lesions, 12202 background peaks, 6.0s
+[18:19:36]   [12/18] round1-slice-edge-volume-norm: 26 lesions, 18450 background peaks, 7.8s
+[18:19:44]   [13/18] round1-volume-3d-quantile: 26 lesions, 20114 background peaks, 8.1s
+[18:19:51]   [14/18] blur1.0-radii-2-3-4-6: 26 lesions, 17151 background peaks, 7.3s
+[18:19:57]   [15/18] blur1.0-quantile0.2: 26 lesions, 17565 background peaks, 5.9s
+[18:20:04]   [16/18] blur1.0-3d-quantile0.2: 26 lesions, 18950 background peaks, 6.3s
+[18:20:09]   [17/18] blur1.5-edge4: 26 lesions, 15782 background peaks, 5.8s
+[18:20:15]   [18/18] blur1.0-thorugh-slice1mm: 26 lesions, 14591 background peaks, 5.7s
+[18:20:15]   subject done in 119s; about 31m51s left
+[18:20:15] [4/20] mIP_Data_swan_COG1268
+[18:20:15]   loaded in 0.4s: shape (311, 330, 163), spacing (0.47, 0.47, 0.8)
+[18:20:23]   [1/18] pipeline: 58 lesions, 15448 background peaks, 7.2s
+[18:20:29]   [2/18] base: 58 lesions, 17660 background peaks, 5.9s
+[18:20:35]   [3/18] pre_blur_sigma=0.0,mode=volume: 58 lesions, 20981 background peaks, 6.4s
+[18:20:41]   [4/18] pre_blur_sigma=0.5,mode=slice: 58 lesions, 17327 background peaks, 5.5s
+[18:20:46]   [5/18] pre_blur_sigma=0.5,mode=volume: 58 lesions, 20639 background peaks, 5.9s
+[18:20:52]   [6/18] pre_blur_sigma=1.0,mode=slice: 58 lesions, 16183 background peaks, 5.3s
+[18:20:57]   [7/18] pre_blur_sigma=1.0,mode=volume: 58 lesions, 18109 background peaks, 5.7s
+[18:21:02]   [8/18] pre_blur_sigma=1.5,mode=slice: 58 lesions, 14628 background peaks, 5.1s
+[18:21:08]   [9/18] pre_blur_sigma=1.5,mode=volume: 58 lesions, 14456 background peaks, 5.4s
+[18:21:13]   [10/18] pre_blur_sigma=2.0,mode=slice: 58 lesions, 12976 background peaks, 5.0s
+[18:21:18]   [11/18] pre_blur_sigma=2.0,mode=volume: 58 lesions, 10804 background peaks, 5.1s
+[18:21:25]   [12/18] round1-slice-edge-volume-norm: 58 lesions, 16791 background peaks, 6.8s
+[18:21:32]   [13/18] round1-volume-3d-quantile: 58 lesions, 18456 background peaks, 7.2s
+[18:21:38]   [14/18] blur1.0-radii-2-3-4-6: 58 lesions, 15372 background peaks, 6.4s
+[18:21:43]   [15/18] blur1.0-quantile0.2: 58 lesions, 15799 background peaks, 5.1s
+[18:21:49]   [16/18] blur1.0-3d-quantile0.2: 58 lesions, 17284 background peaks, 5.6s
+[18:21:54]   [17/18] blur1.5-edge4: 58 lesions, 14746 background peaks, 5.1s
+[18:21:59]   [18/18] blur1.0-thorugh-slice1mm: 58 lesions, 12798 background peaks, 5.0s
+[18:21:59]   subject done in 104s; about 29m25s left
+[18:21:59] [5/20] mIP_Data_swan_COG1374
+[18:21:59]   loaded in 0.3s: shape (282, 353, 164), spacing (0.47, 0.47, 0.8)
+[18:22:06]   [1/18] pipeline: 4 lesions, 15775 background peaks, 6.7s
+[18:22:12]   [2/18] base: 4 lesions, 17677 background peaks, 5.6s
+[18:22:18]   [3/18] pre_blur_sigma=0.0,mode=volume: 4 lesions, 19440 background peaks, 6.1s
+[18:22:23]   [4/18] pre_blur_sigma=0.5,mode=slice: 4 lesions, 17464 background peaks, 5.1s
+[18:22:28]   [5/18] pre_blur_sigma=0.5,mode=volume: 4 lesions, 18882 background peaks, 5.4s
+[18:22:33]   [6/18] pre_blur_sigma=1.0,mode=slice: 4 lesions, 16353 background peaks, 5.0s
+[18:22:39]   [7/18] pre_blur_sigma=1.0,mode=volume: 4 lesions, 17414 background peaks, 5.5s
+[18:22:44]   [8/18] pre_blur_sigma=1.5,mode=slice: 4 lesions, 14835 background peaks, 4.9s
+[18:22:49]   [9/18] pre_blur_sigma=1.5,mode=volume: 4 lesions, 14097 background peaks, 5.2s
+[18:22:54]   [10/18] pre_blur_sigma=2.0,mode=slice: 4 lesions, 12980 background peaks, 4.8s
+[18:22:59]   [11/18] pre_blur_sigma=2.0,mode=volume: 4 lesions, 10725 background peaks, 5.0s
+[18:23:05]   [12/18] round1-slice-edge-volume-norm: 4 lesions, 16113 background peaks, 6.6s
+[18:23:12]   [13/18] round1-volume-3d-quantile: 4 lesions, 16562 background peaks, 6.8s
+[18:23:18]   [14/18] blur1.0-radii-2-3-4-6: 4 lesions, 15658 background peaks, 6.2s
+[18:23:23]   [15/18] blur1.0-quantile0.2: 4 lesions, 15939 background peaks, 5.0s
+[18:23:29]   [16/18] blur1.0-3d-quantile0.2: 4 lesions, 16630 background peaks, 5.3s
+[18:23:34]   [17/18] blur1.5-edge4: 4 lesions, 14581 background peaks, 4.9s
+[18:23:38]   [18/18] blur1.0-thorugh-slice1mm: 4 lesions, 13253 background peaks, 4.9s
+[18:23:38]   subject done in 99s; about 27m02s left
+[18:23:38] [6/20] mIP_Data_swan_COG1611
+[18:23:39]   loaded in 0.4s: shape (322, 348, 165), spacing (0.47, 0.47, 0.8)
+[18:23:47]   [1/18] pipeline: 28 lesions, 17575 background peaks, 8.0s
+[18:23:54]   [2/18] base: 28 lesions, 19959 background peaks, 6.8s
+[18:24:01]   [3/18] pre_blur_sigma=0.0,mode=volume: 28 lesions, 22179 background peaks, 7.1s
+[18:24:07]   [4/18] pre_blur_sigma=0.5,mode=slice: 28 lesions, 19302 background peaks, 6.0s
+[18:24:13]   [5/18] pre_blur_sigma=0.5,mode=volume: 28 lesions, 21972 background peaks, 6.6s
+[18:24:19]   [6/18] pre_blur_sigma=1.0,mode=slice: 28 lesions, 17571 background peaks, 5.9s
+[18:24:26]   [7/18] pre_blur_sigma=1.0,mode=volume: 28 lesions, 18675 background peaks, 6.2s
+[18:24:31]   [8/18] pre_blur_sigma=1.5,mode=slice: 28 lesions, 15535 background peaks, 5.7s
+[18:24:37]   [9/18] pre_blur_sigma=1.5,mode=volume: 28 lesions, 15078 background peaks, 5.9s
+[18:24:43]   [10/18] pre_blur_sigma=2.0,mode=slice: 28 lesions, 13458 background peaks, 5.7s
+[18:24:49]   [11/18] pre_blur_sigma=2.0,mode=volume: 28 lesions, 11761 background peaks, 6.0s
+[18:24:57]   [12/18] round1-slice-edge-volume-norm: 28 lesions, 18065 background peaks, 7.7s
+[18:25:04]   [13/18] round1-volume-3d-quantile: 28 lesions, 19052 background peaks, 7.8s
+[18:25:11]   [14/18] blur1.0-radii-2-3-4-6: 28 lesions, 15966 background peaks, 7.0s
+[18:25:17]   [15/18] blur1.0-quantile0.2: 28 lesions, 17199 background peaks, 5.9s
+[18:25:24]   [16/18] blur1.0-3d-quantile0.2: 28 lesions, 17848 background peaks, 6.3s
+[18:25:29]   [17/18] blur1.5-edge4: 28 lesions, 15338 background peaks, 5.8s
+[18:25:35]   [18/18] blur1.0-thorugh-slice1mm: 28 lesions, 14383 background peaks, 5.8s
+[18:25:35]   subject done in 117s; about 25m34s left
+[18:25:35] [7/20] mIP_Data_swan_COG1666
+[18:25:36]   loaded in 0.4s: shape (296, 349, 168), spacing (0.47, 0.47, 0.8)
+[18:25:43]   [1/18] pipeline: 13 lesions, 16906 background peaks, 7.1s
+[18:25:49]   [2/18] base: 13 lesions, 18425 background peaks, 5.8s
+[18:25:55]   [3/18] pre_blur_sigma=0.0,mode=volume: 13 lesions, 20399 background peaks, 6.4s
+[18:26:00]   [4/18] pre_blur_sigma=0.5,mode=slice: 13 lesions, 17938 background peaks, 5.3s
+[18:26:06]   [5/18] pre_blur_sigma=0.5,mode=volume: 13 lesions, 20422 background peaks, 5.9s
+[18:26:11]   [6/18] pre_blur_sigma=1.0,mode=slice: 13 lesions, 17046 background peaks, 5.2s
+[18:26:17]   [7/18] pre_blur_sigma=1.0,mode=volume: 13 lesions, 18023 background peaks, 5.7s
+[18:26:22]   [8/18] pre_blur_sigma=1.5,mode=slice: 13 lesions, 15366 background peaks, 5.2s
+[18:26:28]   [9/18] pre_blur_sigma=1.5,mode=volume: 13 lesions, 14424 background peaks, 5.4s
+[18:26:33]   [10/18] pre_blur_sigma=2.0,mode=slice: 13 lesions, 13506 background peaks, 5.1s
+[18:26:38]   [11/18] pre_blur_sigma=2.0,mode=volume: 13 lesions, 11047 background peaks, 5.2s
+[18:26:45]   [12/18] round1-slice-edge-volume-norm: 13 lesions, 17421 background peaks, 6.9s
+[18:26:52]   [13/18] round1-volume-3d-quantile: 13 lesions, 18744 background peaks, 7.1s
+[18:26:58]   [14/18] blur1.0-radii-2-3-4-6: 13 lesions, 15991 background peaks, 6.4s
+[18:27:04]   [15/18] blur1.0-quantile0.2: 13 lesions, 16629 background peaks, 5.2s
+[18:27:09]   [16/18] blur1.0-3d-quantile0.2: 13 lesions, 17218 background peaks, 5.8s
+[18:27:15]   [17/18] blur1.5-edge4: 13 lesions, 15101 background peaks, 5.1s
+[18:27:20]   [18/18] blur1.0-thorugh-slice1mm: 13 lesions, 13882 background peaks, 5.1s
+[18:27:20]   subject done in 104s; about 23m34s left
+[18:27:20] [8/20] mIP_Data_swan_COG1877
+[18:27:20]   loaded in 0.4s: shape (326, 345, 168), spacing (0.47, 0.47, 0.8)
+[18:27:28]   [1/18] pipeline: 2 lesions, 18808 background peaks, 8.2s
+[18:27:35]   [2/18] base: 2 lesions, 20511 background peaks, 6.6s
+[18:27:42]   [3/18] pre_blur_sigma=0.0,mode=volume: 2 lesions, 23033 background peaks, 7.2s
+[18:27:48]   [4/18] pre_blur_sigma=0.5,mode=slice: 2 lesions, 20234 background peaks, 6.0s
+[18:27:55]   [5/18] pre_blur_sigma=0.5,mode=volume: 2 lesions, 22318 background peaks, 6.5s
+[18:28:00]   [6/18] pre_blur_sigma=1.0,mode=slice: 2 lesions, 18633 background peaks, 5.8s
+[18:28:07]   [7/18] pre_blur_sigma=1.0,mode=volume: 2 lesions, 19773 background peaks, 6.4s
+[18:28:12]   [8/18] pre_blur_sigma=1.5,mode=slice: 2 lesions, 16822 background peaks, 5.7s
+[18:28:18]   [9/18] pre_blur_sigma=1.5,mode=volume: 2 lesions, 16549 background peaks, 6.1s
+[18:28:24]   [10/18] pre_blur_sigma=2.0,mode=slice: 2 lesions, 15023 background peaks, 5.5s
+[18:28:30]   [11/18] pre_blur_sigma=2.0,mode=volume: 2 lesions, 12666 background peaks, 5.8s
+[18:28:37]   [12/18] round1-slice-edge-volume-norm: 2 lesions, 19122 background peaks, 7.5s
+[18:28:45]   [13/18] round1-volume-3d-quantile: 2 lesions, 20281 background peaks, 7.9s
+[18:28:52]   [14/18] blur1.0-radii-2-3-4-6: 2 lesions, 17260 background peaks, 7.0s
+[18:28:58]   [15/18] blur1.0-quantile0.2: 2 lesions, 18305 background peaks, 5.7s
+[18:29:04]   [16/18] blur1.0-3d-quantile0.2: 2 lesions, 19017 background peaks, 6.1s
+[18:29:10]   [17/18] blur1.5-edge4: 2 lesions, 16712 background peaks, 5.6s
+[18:29:15]   [18/18] blur1.0-thorugh-slice1mm: 2 lesions, 15367 background peaks, 5.7s
+[18:29:15]   subject done in 116s; about 21m56s left
+[18:29:15] [9/20] mIP_Data_swan_COG1900
+[18:29:16]   loaded in 0.5s: shape (328, 356, 176), spacing (0.47, 0.47, 0.8)
+[18:29:25]   [1/18] pipeline: 1 lesions, 21197 background peaks, 8.9s
+[18:29:32]   [2/18] base: 1 lesions, 23660 background peaks, 7.3s
+[18:29:40]   [3/18] pre_blur_sigma=0.0,mode=volume: 1 lesions, 26642 background peaks, 7.9s
+[18:29:46]   [4/18] pre_blur_sigma=0.5,mode=slice: 1 lesions, 23047 background peaks, 6.5s
+[18:29:54]   [5/18] pre_blur_sigma=0.5,mode=volume: 1 lesions, 26032 background peaks, 7.4s
+[18:30:00]   [6/18] pre_blur_sigma=1.0,mode=slice: 1 lesions, 21733 background peaks, 6.6s
+[18:30:08]   [7/18] pre_blur_sigma=1.0,mode=volume: 1 lesions, 23544 background peaks, 7.2s
+[18:30:14]   [8/18] pre_blur_sigma=1.5,mode=slice: 1 lesions, 19751 background peaks, 6.5s
+[18:30:21]   [9/18] pre_blur_sigma=1.5,mode=volume: 1 lesions, 19196 background peaks, 6.8s
+[18:30:27]   [10/18] pre_blur_sigma=2.0,mode=slice: 1 lesions, 17211 background peaks, 6.2s
+[18:30:33]   [11/18] pre_blur_sigma=2.0,mode=volume: 1 lesions, 14283 background peaks, 6.3s
+[18:30:42]   [12/18] round1-slice-edge-volume-norm: 1 lesions, 22082 background peaks, 8.6s
+[18:30:51]   [13/18] round1-volume-3d-quantile: 1 lesions, 22462 background peaks, 8.7s
+[18:30:59]   [14/18] blur1.0-radii-2-3-4-6: 1 lesions, 20394 background peaks, 7.9s
+[18:31:05]   [15/18] blur1.0-quantile0.2: 1 lesions, 21248 background peaks, 6.5s
+[18:31:12]   [16/18] blur1.0-3d-quantile0.2: 1 lesions, 22703 background peaks, 6.9s
+[18:31:18]   [17/18] blur1.5-edge4: 1 lesions, 19460 background peaks, 6.4s
+[18:31:25]   [18/18] blur1.0-thorugh-slice1mm: 1 lesions, 17423 background peaks, 6.2s
+[18:31:25]   subject done in 129s; about 20m30s left
+[18:31:25] [10/20] mIP_Data_swan_M028
+[18:31:25]   loaded in 0.4s: shape (299, 337, 163), spacing (0.47, 0.47, 0.8)
+[18:31:32]   [1/18] pipeline: 10 lesions, 15105 background peaks, 6.7s
+[18:31:37]   [2/18] base: 10 lesions, 16890 background peaks, 5.5s
+[18:31:43]   [3/18] pre_blur_sigma=0.0,mode=volume: 10 lesions, 18918 background peaks, 5.9s
+[18:31:48]   [4/18] pre_blur_sigma=0.5,mode=slice: 10 lesions, 16402 background peaks, 5.1s
+[18:31:54]   [5/18] pre_blur_sigma=0.5,mode=volume: 10 lesions, 19106 background peaks, 5.5s
+[18:31:59]   [6/18] pre_blur_sigma=1.0,mode=slice: 10 lesions, 15218 background peaks, 5.0s
+[18:32:04]   [7/18] pre_blur_sigma=1.0,mode=volume: 10 lesions, 16905 background peaks, 5.3s
+[18:32:09]   [8/18] pre_blur_sigma=1.5,mode=slice: 10 lesions, 13894 background peaks, 4.9s
+[18:32:14]   [9/18] pre_blur_sigma=1.5,mode=volume: 10 lesions, 13408 background peaks, 5.2s
+[18:32:19]   [10/18] pre_blur_sigma=2.0,mode=slice: 10 lesions, 12256 background peaks, 4.8s
+[18:32:24]   [11/18] pre_blur_sigma=2.0,mode=volume: 10 lesions, 10392 background peaks, 5.0s
+[18:32:31]   [12/18] round1-slice-edge-volume-norm: 10 lesions, 15598 background peaks, 6.6s
+[18:32:37]   [13/18] round1-volume-3d-quantile: 10 lesions, 16406 background peaks, 6.7s
+[18:32:43]   [14/18] blur1.0-radii-2-3-4-6: 10 lesions, 14311 background peaks, 6.0s
+[18:32:48]   [15/18] blur1.0-quantile0.2: 10 lesions, 14998 background peaks, 4.9s
+[18:32:54]   [16/18] blur1.0-3d-quantile0.2: 10 lesions, 16244 background peaks, 5.3s
+[18:32:58]   [17/18] blur1.5-edge4: 10 lesions, 13744 background peaks, 4.9s
+[18:33:03]   [18/18] blur1.0-thorugh-slice1mm: 10 lesions, 12359 background peaks, 4.8s
+[18:33:03]   subject done in 99s; about 18m25s left
+[18:33:03] [11/20] mIP_Data_swan_M085
+[18:33:04]   loaded in 0.4s: shape (297, 354, 181), spacing (0.47, 0.47, 0.8)
+[18:33:12]   [1/18] pipeline: 3 lesions, 19067 background peaks, 8.2s
+[18:33:19]   [2/18] base: 3 lesions, 21845 background peaks, 6.9s
+[18:33:26]   [3/18] pre_blur_sigma=0.0,mode=volume: 3 lesions, 23244 background peaks, 7.6s
+[18:33:33]   [4/18] pre_blur_sigma=0.5,mode=slice: 3 lesions, 21188 background peaks, 6.4s
+[18:33:40]   [5/18] pre_blur_sigma=0.5,mode=volume: 3 lesions, 23143 background peaks, 6.8s
+[18:33:46]   [6/18] pre_blur_sigma=1.0,mode=slice: 3 lesions, 19435 background peaks, 6.2s
+[18:33:52]   [7/18] pre_blur_sigma=1.0,mode=volume: 3 lesions, 20382 background peaks, 6.6s
+[18:33:58]   [8/18] pre_blur_sigma=1.5,mode=slice: 3 lesions, 17225 background peaks, 6.0s
+[18:34:05]   [9/18] pre_blur_sigma=1.5,mode=volume: 3 lesions, 16898 background peaks, 6.3s
+[18:34:11]   [10/18] pre_blur_sigma=2.0,mode=slice: 3 lesions, 15369 background peaks, 5.9s
+[18:34:17]   [11/18] pre_blur_sigma=2.0,mode=volume: 3 lesions, 12548 background peaks, 6.0s
+[18:34:25]   [12/18] round1-slice-edge-volume-norm: 3 lesions, 20545 background peaks, 8.1s
+[18:34:33]   [13/18] round1-volume-3d-quantile: 3 lesions, 20845 background peaks, 8.3s
+[18:34:41]   [14/18] blur1.0-radii-2-3-4-6: 3 lesions, 18400 background peaks, 7.4s
+[18:34:47]   [15/18] blur1.0-quantile0.2: 3 lesions, 19095 background peaks, 6.0s
+[18:34:53]   [16/18] blur1.0-3d-quantile0.2: 3 lesions, 19557 background peaks, 6.5s
+[18:34:59]   [17/18] blur1.5-edge4: 3 lesions, 17228 background peaks, 6.1s
+[18:35:05]   [18/18] blur1.0-thorugh-slice1mm: 3 lesions, 15694 background peaks, 5.9s
+[18:35:05]   subject done in 122s; about 16m44s left
+[18:35:05] [12/20] mIP_Data_swan_M089
+[18:35:06]   loaded in 0.4s: shape (307, 359, 173), spacing (0.47, 0.47, 0.8)
+[18:35:14]   [1/18] pipeline: 32 lesions, 17714 background peaks, 8.2s
+[18:35:20]   [2/18] base: 32 lesions, 20030 background peaks, 6.7s
+[18:35:28]   [3/18] pre_blur_sigma=0.0,mode=volume: 32 lesions, 23037 background peaks, 7.2s
+[18:35:34]   [4/18] pre_blur_sigma=0.5,mode=slice: 32 lesions, 19456 background peaks, 6.2s
+[18:35:41]   [5/18] pre_blur_sigma=0.5,mode=volume: 32 lesions, 22447 background peaks, 6.7s
+[18:35:47]   [6/18] pre_blur_sigma=1.0,mode=slice: 32 lesions, 18023 background peaks, 6.0s
+[18:35:53]   [7/18] pre_blur_sigma=1.0,mode=volume: 32 lesions, 19326 background peaks, 6.6s
+[18:35:59]   [8/18] pre_blur_sigma=1.5,mode=slice: 32 lesions, 16460 background peaks, 5.9s
+[18:36:05]   [9/18] pre_blur_sigma=1.5,mode=volume: 32 lesions, 15815 background peaks, 6.2s
+[18:36:11]   [10/18] pre_blur_sigma=2.0,mode=slice: 32 lesions, 14453 background peaks, 5.8s
+[18:36:17]   [11/18] pre_blur_sigma=2.0,mode=volume: 32 lesions, 12366 background peaks, 6.0s
+[18:36:25]   [12/18] round1-slice-edge-volume-norm: 32 lesions, 18281 background peaks, 7.8s
+[18:36:33]   [13/18] round1-volume-3d-quantile: 32 lesions, 19372 background peaks, 8.2s
+[18:36:40]   [14/18] blur1.0-radii-2-3-4-6: 32 lesions, 16687 background peaks, 7.3s
+[18:36:46]   [15/18] blur1.0-quantile0.2: 32 lesions, 17627 background peaks, 6.0s
+[18:36:53]   [16/18] blur1.0-3d-quantile0.2: 32 lesions, 18692 background peaks, 6.3s
+[18:36:59]   [17/18] blur1.5-edge4: 32 lesions, 16150 background peaks, 5.9s
+[18:37:04]   [18/18] blur1.0-thorugh-slice1mm: 32 lesions, 14785 background peaks, 5.8s
+[18:37:04]   subject done in 119s; about 14m57s left
+[18:37:04] [13/20] mIP_Data_swan_UWD_007_T0
+[18:37:05]   loaded in 0.4s: shape (313, 353, 168), spacing (0.47, 0.47, 0.8)
+[18:37:12]   [1/18] pipeline: 2 lesions, 18822 background peaks, 7.7s
+[18:37:19]   [2/18] base: 2 lesions, 21175 background peaks, 6.5s
+[18:37:26]   [3/18] pre_blur_sigma=0.0,mode=volume: 2 lesions, 24403 background peaks, 7.2s
+[18:37:32]   [4/18] pre_blur_sigma=0.5,mode=slice: 2 lesions, 20563 background peaks, 5.9s
+[18:37:39]   [5/18] pre_blur_sigma=0.5,mode=volume: 2 lesions, 23772 background peaks, 6.7s
+[18:37:45]   [6/18] pre_blur_sigma=1.0,mode=slice: 2 lesions, 18697 background peaks, 5.7s
+[18:37:51]   [7/18] pre_blur_sigma=1.0,mode=volume: 2 lesions, 20705 background peaks, 6.3s
+[18:37:56]   [8/18] pre_blur_sigma=1.5,mode=slice: 2 lesions, 16968 background peaks, 5.6s
+[18:38:02]   [9/18] pre_blur_sigma=1.5,mode=volume: 2 lesions, 16851 background peaks, 6.0s
+[18:38:08]   [10/18] pre_blur_sigma=2.0,mode=slice: 2 lesions, 14927 background peaks, 5.5s
+[18:38:14]   [11/18] pre_blur_sigma=2.0,mode=volume: 2 lesions, 12648 background peaks, 5.8s
+[18:38:21]   [12/18] round1-slice-edge-volume-norm: 2 lesions, 19316 background peaks, 7.6s
+[18:38:29]   [13/18] round1-volume-3d-quantile: 2 lesions, 21412 background peaks, 7.9s
+[18:38:36]   [14/18] blur1.0-radii-2-3-4-6: 2 lesions, 17587 background peaks, 7.0s
+[18:38:42]   [15/18] blur1.0-quantile0.2: 2 lesions, 18340 background peaks, 5.6s
+[18:38:48]   [16/18] blur1.0-3d-quantile0.2: 2 lesions, 20006 background peaks, 6.2s
+[18:38:54]   [17/18] blur1.5-edge4: 2 lesions, 16959 background peaks, 5.5s
+[18:38:59]   [18/18] blur1.0-thorugh-slice1mm: 2 lesions, 15339 background peaks, 5.6s
+[18:38:59]   subject done in 115s; about 13m06s left
+[18:38:59] [14/20] mIP_Data_swan_UWD_015_T0
+[18:39:00]   loaded in 0.4s: shape (304, 358, 167), spacing (0.47, 0.47, 0.8)
+[18:39:07]   [1/18] pipeline: 33 lesions, 16795 background peaks, 7.3s
+[18:39:13]   [2/18] base: 33 lesions, 18914 background peaks, 6.1s
+[18:39:20]   [3/18] pre_blur_sigma=0.0,mode=volume: 33 lesions, 21705 background peaks, 6.8s
+[18:39:26]   [4/18] pre_blur_sigma=0.5,mode=slice: 33 lesions, 18620 background peaks, 5.7s
+[18:39:32]   [5/18] pre_blur_sigma=0.5,mode=volume: 33 lesions, 21117 background peaks, 6.3s
+[18:39:38]   [6/18] pre_blur_sigma=1.0,mode=slice: 33 lesions, 17358 background peaks, 5.8s
+[18:39:44]   [7/18] pre_blur_sigma=1.0,mode=volume: 33 lesions, 18864 background peaks, 6.3s
+[18:39:50]   [8/18] pre_blur_sigma=1.5,mode=slice: 33 lesions, 15138 background peaks, 5.5s
+[18:39:55]   [9/18] pre_blur_sigma=1.5,mode=volume: 33 lesions, 14809 background peaks, 5.9s
+[18:40:01]   [10/18] pre_blur_sigma=2.0,mode=slice: 33 lesions, 13403 background peaks, 5.6s
+[18:40:07]   [11/18] pre_blur_sigma=2.0,mode=volume: 33 lesions, 11236 background peaks, 5.8s
+[18:40:14]   [12/18] round1-slice-edge-volume-norm: 33 lesions, 17703 background peaks, 7.5s
+[18:40:22]   [13/18] round1-volume-3d-quantile: 33 lesions, 19022 background peaks, 7.6s
+[18:40:29]   [14/18] blur1.0-radii-2-3-4-6: 33 lesions, 16262 background peaks, 6.9s
+[18:40:34]   [15/18] blur1.0-quantile0.2: 33 lesions, 16994 background peaks, 5.6s
+[18:40:41]   [16/18] blur1.0-3d-quantile0.2: 33 lesions, 18071 background peaks, 6.1s
+[18:40:46]   [17/18] blur1.5-edge4: 33 lesions, 15120 background peaks, 5.5s
+[18:40:52]   [18/18] blur1.0-thorugh-slice1mm: 33 lesions, 13985 background peaks, 5.6s
+[18:40:52]   subject done in 112s; about 11m14s left
+[18:40:52] [15/20] mIP_Data_swan_UWD_017_T0
+[18:40:52]   loaded in 0.4s: shape (292, 338, 166), spacing (0.47, 0.47, 0.8)
+[18:40:59]   [1/18] pipeline: 38 lesions, 15236 background peaks, 6.9s
+[18:41:05]   [2/18] base: 38 lesions, 17746 background peaks, 5.6s
+[18:41:11]   [3/18] pre_blur_sigma=0.0,mode=volume: 38 lesions, 19623 background peaks, 6.2s
+[18:41:16]   [4/18] pre_blur_sigma=0.5,mode=slice: 38 lesions, 17144 background peaks, 5.1s
+[18:41:21]   [5/18] pre_blur_sigma=0.5,mode=volume: 38 lesions, 19094 background peaks, 5.6s
+[18:41:27]   [6/18] pre_blur_sigma=1.0,mode=slice: 38 lesions, 15891 background peaks, 5.2s
+[18:41:32]   [7/18] pre_blur_sigma=1.0,mode=volume: 38 lesions, 17437 background peaks, 5.6s
+[18:41:37]   [8/18] pre_blur_sigma=1.5,mode=slice: 38 lesions, 14362 background peaks, 5.0s
+[18:41:43]   [9/18] pre_blur_sigma=1.5,mode=volume: 38 lesions, 13913 background peaks, 5.3s
+[18:41:47]   [10/18] pre_blur_sigma=2.0,mode=slice: 38 lesions, 12326 background peaks, 4.9s
+[18:41:53]   [11/18] pre_blur_sigma=2.0,mode=volume: 38 lesions, 10379 background peaks, 5.1s
+[18:41:59]   [12/18] round1-slice-edge-volume-norm: 38 lesions, 15973 background peaks, 6.5s
+[18:42:06]   [13/18] round1-volume-3d-quantile: 38 lesions, 16414 background peaks, 6.6s
+[18:42:12]   [14/18] blur1.0-radii-2-3-4-6: 38 lesions, 14657 background peaks, 6.0s
+[18:42:17]   [15/18] blur1.0-quantile0.2: 38 lesions, 15447 background peaks, 4.9s
+[18:42:22]   [16/18] blur1.0-3d-quantile0.2: 38 lesions, 16432 background peaks, 5.3s
+[18:42:27]   [17/18] blur1.5-edge4: 38 lesions, 13845 background peaks, 4.8s
+[18:42:31]   [18/18] blur1.0-thorugh-slice1mm: 38 lesions, 12757 background peaks, 4.8s
+[18:42:31]   subject done in 100s; about 9m17s left
+[18:42:31] [16/20] mIP_Data_swan_UWD_021_T0
+[18:42:32]   loaded in 0.4s: shape (311, 359, 167), spacing (0.47, 0.47, 0.8)
+[18:42:40]   [1/18] pipeline: 6 lesions, 18466 background peaks, 8.1s
+[18:42:47]   [2/18] base: 6 lesions, 20754 background peaks, 6.6s
+[18:42:54]   [3/18] pre_blur_sigma=0.0,mode=volume: 6 lesions, 23448 background peaks, 7.4s
+[18:43:00]   [4/18] pre_blur_sigma=0.5,mode=slice: 6 lesions, 20244 background peaks, 6.1s
+[18:43:07]   [5/18] pre_blur_sigma=0.5,mode=volume: 6 lesions, 23115 background peaks, 6.7s
+[18:43:13]   [6/18] pre_blur_sigma=1.0,mode=slice: 6 lesions, 18681 background peaks, 6.0s
+[18:43:19]   [7/18] pre_blur_sigma=1.0,mode=volume: 6 lesions, 19944 background peaks, 6.5s
+[18:43:25]   [8/18] pre_blur_sigma=1.5,mode=slice: 6 lesions, 16933 background peaks, 5.8s
+[18:43:31]   [9/18] pre_blur_sigma=1.5,mode=volume: 6 lesions, 16012 background peaks, 6.2s
+[18:43:37]   [10/18] pre_blur_sigma=2.0,mode=slice: 6 lesions, 14696 background peaks, 5.7s
+[18:43:43]   [11/18] pre_blur_sigma=2.0,mode=volume: 6 lesions, 12151 background peaks, 5.9s
+[18:43:51]   [12/18] round1-slice-edge-volume-norm: 6 lesions, 19046 background peaks, 7.7s
+[18:43:59]   [13/18] round1-volume-3d-quantile: 6 lesions, 19984 background peaks, 8.1s
+[18:44:06]   [14/18] blur1.0-radii-2-3-4-6: 6 lesions, 17110 background peaks, 7.1s
+[18:44:12]   [15/18] blur1.0-quantile0.2: 6 lesions, 18263 background peaks, 5.9s
+[18:44:18]   [16/18] blur1.0-3d-quantile0.2: 6 lesions, 19128 background peaks, 6.2s
+[18:44:24]   [17/18] blur1.5-edge4: 6 lesions, 16627 background peaks, 5.8s
+[18:44:29]   [18/18] blur1.0-thorugh-slice1mm: 6 lesions, 14922 background peaks, 5.7s
+[18:44:29]   subject done in 118s; about 7m27s left
+[18:44:29] [17/20] mIP_Data_swan_UWD_031_T0
+[18:44:30]   loaded in 0.4s: shape (405, 337, 163), spacing (0.47, 0.47, 0.8)
+[18:44:38]   [1/18] pipeline: 15 lesions, 15459 background peaks, 8.4s
+[18:44:45]   [2/18] base: 15 lesions, 17399 background peaks, 6.9s
+[18:44:53]   [3/18] pre_blur_sigma=0.0,mode=volume: 15 lesions, 19480 background peaks, 7.4s
+[18:44:59]   [4/18] pre_blur_sigma=0.5,mode=slice: 15 lesions, 16894 background peaks, 6.3s
+[18:45:06]   [5/18] pre_blur_sigma=0.5,mode=volume: 15 lesions, 19293 background peaks, 7.0s
+[18:45:12]   [6/18] pre_blur_sigma=1.0,mode=slice: 15 lesions, 15547 background peaks, 6.3s
+[18:45:19]   [7/18] pre_blur_sigma=1.0,mode=volume: 15 lesions, 17220 background peaks, 6.8s
+[18:45:25]   [8/18] pre_blur_sigma=1.5,mode=slice: 15 lesions, 14329 background peaks, 6.2s
+[18:45:32]   [9/18] pre_blur_sigma=1.5,mode=volume: 15 lesions, 14128 background peaks, 6.6s
+[18:45:38]   [10/18] pre_blur_sigma=2.0,mode=slice: 15 lesions, 12537 background peaks, 6.1s
+[18:45:44]   [11/18] pre_blur_sigma=2.0,mode=volume: 15 lesions, 10716 background peaks, 6.4s
+[18:45:52]   [12/18] round1-slice-edge-volume-norm: 15 lesions, 16323 background peaks, 8.1s
+[18:46:01]   [13/18] round1-volume-3d-quantile: 15 lesions, 17175 background peaks, 8.5s
+[18:46:08]   [14/18] blur1.0-radii-2-3-4-6: 15 lesions, 14976 background peaks, 7.5s
+[18:46:15]   [15/18] blur1.0-quantile0.2: 15 lesions, 15133 background peaks, 6.1s
+[18:46:21]   [16/18] blur1.0-3d-quantile0.2: 15 lesions, 16449 background peaks, 6.6s
+[18:46:27]   [17/18] blur1.5-edge4: 15 lesions, 14210 background peaks, 6.2s
+[18:46:34]   [18/18] blur1.0-thorugh-slice1mm: 15 lesions, 12377 background peaks, 6.1s
+[18:46:34]   subject done in 124s; about 5m38s left
+[18:46:34] [18/20] mIP_Data_swan_UWD_044_T0
+[18:46:34]   loaded in 0.4s: shape (292, 349, 166), spacing (0.47, 0.47, 0.8)
+[18:46:41]   [1/18] pipeline: 1 lesions, 15604 background peaks, 6.9s
+[18:46:47]   [2/18] base: 1 lesions, 17318 background peaks, 5.8s
+[18:46:53]   [3/18] pre_blur_sigma=0.0,mode=volume: 1 lesions, 19649 background peaks, 6.1s
+[18:46:58]   [4/18] pre_blur_sigma=0.5,mode=slice: 1 lesions, 16800 background peaks, 5.0s
+[18:47:03]   [5/18] pre_blur_sigma=0.5,mode=volume: 1 lesions, 19220 background peaks, 5.7s
+[18:47:09]   [6/18] pre_blur_sigma=1.0,mode=slice: 1 lesions, 15838 background peaks, 5.1s
+[18:47:14]   [7/18] pre_blur_sigma=1.0,mode=volume: 1 lesions, 17167 background peaks, 5.5s
+[18:47:19]   [8/18] pre_blur_sigma=1.5,mode=slice: 1 lesions, 14271 background peaks, 4.9s
+[18:47:24]   [9/18] pre_blur_sigma=1.5,mode=volume: 1 lesions, 13990 background peaks, 5.3s
+[18:47:29]   [10/18] pre_blur_sigma=2.0,mode=slice: 1 lesions, 12535 background peaks, 4.8s
+[18:47:34]   [11/18] pre_blur_sigma=2.0,mode=volume: 1 lesions, 10614 background peaks, 5.1s
+[18:47:41]   [12/18] round1-slice-edge-volume-norm: 1 lesions, 16363 background peaks, 6.6s
+[18:47:48]   [13/18] round1-volume-3d-quantile: 1 lesions, 16776 background peaks, 6.7s
+[18:47:54]   [14/18] blur1.0-radii-2-3-4-6: 1 lesions, 14571 background peaks, 6.0s
+[18:47:59]   [15/18] blur1.0-quantile0.2: 1 lesions, 15615 background peaks, 5.0s
+[18:48:04]   [16/18] blur1.0-3d-quantile0.2: 1 lesions, 16541 background peaks, 5.3s
+[18:48:09]   [17/18] blur1.5-edge4: 1 lesions, 13863 background peaks, 4.9s
+[18:48:14]   [18/18] blur1.0-thorugh-slice1mm: 1 lesions, 12770 background peaks, 4.8s
+[18:48:14]   subject done in 100s; about 3m43s left
+[18:48:14] [19/20] mIP_Data_swan_UWD_097_T0
+[18:48:14]   loaded in 0.4s: shape (302, 350, 164), spacing (0.47, 0.47, 0.8)
+[18:48:22]   [1/18] pipeline: 7 lesions, 17925 background peaks, 7.4s
+[18:48:28]   [2/18] base: 7 lesions, 19859 background peaks, 6.1s
+[18:48:34]   [3/18] pre_blur_sigma=0.0,mode=volume: 7 lesions, 22740 background peaks, 6.6s
+[18:48:40]   [4/18] pre_blur_sigma=0.5,mode=slice: 7 lesions, 19557 background peaks, 5.6s
+[18:48:46]   [5/18] pre_blur_sigma=0.5,mode=volume: 7 lesions, 21807 background peaks, 6.1s
+[18:48:51]   [6/18] pre_blur_sigma=1.0,mode=slice: 7 lesions, 18342 background peaks, 5.4s
+[18:48:57]   [7/18] pre_blur_sigma=1.0,mode=volume: 7 lesions, 19081 background peaks, 5.8s
+[18:49:02]   [8/18] pre_blur_sigma=1.5,mode=slice: 7 lesions, 16409 background peaks, 5.3s
+[18:49:08]   [9/18] pre_blur_sigma=1.5,mode=volume: 7 lesions, 15919 background peaks, 5.6s
+[18:49:13]   [10/18] pre_blur_sigma=2.0,mode=slice: 7 lesions, 14537 background peaks, 5.2s
+[18:49:19]   [11/18] pre_blur_sigma=2.0,mode=volume: 7 lesions, 12191 background peaks, 5.4s
+[18:49:26]   [12/18] round1-slice-edge-volume-norm: 7 lesions, 18389 background peaks, 7.1s
+[18:49:33]   [13/18] round1-volume-3d-quantile: 7 lesions, 19756 background peaks, 7.4s
+[18:49:40]   [14/18] blur1.0-radii-2-3-4-6: 7 lesions, 16638 background peaks, 6.4s
+[18:49:45]   [15/18] blur1.0-quantile0.2: 7 lesions, 17897 background peaks, 5.4s
+[18:49:51]   [16/18] blur1.0-3d-quantile0.2: 7 lesions, 18387 background peaks, 5.8s
+[18:49:56]   [17/18] blur1.5-edge4: 7 lesions, 15978 background peaks, 5.2s
+[18:50:01]   [18/18] blur1.0-thorugh-slice1mm: 7 lesions, 14925 background peaks, 5.2s
+[18:50:01]   subject done in 108s; about 1m51s left
+[18:50:01] [20/20] mIP_Data_swan_UWD_100_T0
+[18:50:02]   loaded in 0.5s: shape (317, 383, 168), spacing (0.47, 0.47, 0.8)
+[18:50:10]   [1/18] pipeline: 11 lesions, 19210 background peaks, 8.6s
+[18:50:17]   [2/18] base: 11 lesions, 21459 background peaks, 7.1s
+[18:50:25]   [3/18] pre_blur_sigma=0.0,mode=volume: 11 lesions, 24504 background peaks, 7.7s
+[18:50:32]   [4/18] pre_blur_sigma=0.5,mode=slice: 11 lesions, 21239 background peaks, 6.5s
+[18:50:39]   [5/18] pre_blur_sigma=0.5,mode=volume: 11 lesions, 24677 background peaks, 7.2s
+[18:50:45]   [6/18] pre_blur_sigma=1.0,mode=slice: 11 lesions, 19546 background peaks, 6.3s
+[18:50:52]   [7/18] pre_blur_sigma=1.0,mode=volume: 11 lesions, 20970 background peaks, 6.8s
+[18:50:58]   [8/18] pre_blur_sigma=1.5,mode=slice: 11 lesions, 17770 background peaks, 6.2s
+[18:51:05]   [9/18] pre_blur_sigma=1.5,mode=volume: 11 lesions, 16505 background peaks, 6.4s
+[18:51:11]   [10/18] pre_blur_sigma=2.0,mode=slice: 11 lesions, 15329 background peaks, 6.1s
+[18:51:17]   [11/18] pre_blur_sigma=2.0,mode=volume: 11 lesions, 12813 background peaks, 6.2s
+[18:51:25]   [12/18] round1-slice-edge-volume-norm: 11 lesions, 19840 background peaks, 8.3s
+[18:51:33]   [13/18] round1-volume-3d-quantile: 11 lesions, 20739 background peaks, 8.3s
+[18:51:41]   [14/18] blur1.0-radii-2-3-4-6: 11 lesions, 18090 background peaks, 7.5s
+[18:51:47]   [15/18] blur1.0-quantile0.2: 11 lesions, 19169 background peaks, 6.3s
+[18:51:54]   [16/18] blur1.0-3d-quantile0.2: 11 lesions, 20139 background peaks, 6.7s
+[18:52:00]   [17/18] blur1.5-edge4: 11 lesions, 17214 background peaks, 6.2s
+[18:52:06]   [18/18] blur1.0-thorugh-slice1mm: 11 lesions, 15800 background peaks, 6.1s
+[18:52:06]   subject done in 125s; about 0s left
+
+variant                           mean_auc    recall@5   recall@20     seconds
+blur1.0-thorugh-slice1mm             0.969       0.295       0.513     109.490
+blur1.0-radii-2-3-4-6                0.963       0.242       0.403     136.610
+pre_blur_sigma=1.0,mode=slice        0.962       0.228       0.383     113.680
+blur1.0-quantile0.2                  0.962       0.225       0.383     112.090
+round1-slice-edge-volume-norm        0.960       0.232       0.396     148.340
+pre_blur_sigma=0.5,mode=slice        0.958       0.218       0.403     115.750
+base                                 0.957       0.191       0.379     126.720
+blur1.0-3d-quantile0.2               0.948       0.315       0.510     120.220
+pre_blur_sigma=1.0,mode=volume       0.947       0.315       0.510     123.120
+pre_blur_sigma=1.5,mode=volume       0.945       0.275       0.497     117.470
+pre_blur_sigma=1.5,mode=slice        0.945       0.198       0.372     111.170
+pre_blur_sigma=0.5,mode=volume       0.945       0.305       0.480     127.050
+pre_blur_sigma=0.0,mode=volume       0.944       0.329       0.463     137.910
+blur1.5-edge4                        0.944       0.218       0.403     110.220
+round1-volume-3d-quantile            0.944       0.315       0.477     153.090
+pipeline                             0.937       0.134       0.218     153.690
+pre_blur_sigma=2.0,mode=slice        0.925       0.171       0.349     109.010
+pre_blur_sigma=2.0,mode=volume       0.914       0.305       0.463     113.420
+
+[18:52:06] wrote experiments/frst/results-preblur/results.csv
+[18:52:06] log: experiments/frst/results-preblur/run.log

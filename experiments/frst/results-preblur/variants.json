@@ -1,0 +1,262 @@
+{
+  "pipeline": {
+    "mode": "slice",
+    "pre_blur_sigma": 0.0,
+    "radii": [
+      2,
+      3,
+      4,
+      6
+    ],
+    "alpha": 2.0,
+    "blur_factor": 0.1,
+    "gradient_quantile": 0.0,
+    "edge_margin": 0,
+    "normalization": "slice",
+    "through_slice_blur_mm": 0.0
+  },
+  "base": {
+    "mode": "slice",
+    "pre_blur_sigma": 0.0,
+    "radii": [
+      2,
+      3
+    ],
+    "alpha": 2.0,
+    "blur_factor": 0.1,
+    "gradient_quantile": 0.0,
+    "edge_margin": 2,
+    "normalization": "volume",
+    "through_slice_blur_mm": 0.0
+  },
+  "pre_blur_sigma=0.0,mode=volume": {
+    "mode": "volume",
+    "pre_blur_sigma": 0.0,
+    "radii": [
+      2,
+      3
+    ],
+    "alpha": 2.0,
+    "blur_factor": 0.1,
+    "gradient_quantile": 0.0,
+    "edge_margin": 2,
+    "normalization": "volume",
+    "through_slice_blur_mm": 0.0
+  },
+  "pre_blur_sigma=0.5,mode=slice": {
+    "mode": "slice",
+    "pre_blur_sigma": 0.5,
+    "radii": [
+      2,
+      3
+    ],
+    "alpha": 2.0,
+    "blur_factor": 0.1,
+    "gradient_quantile": 0.0,
+    "edge_margin": 2,
+    "normalization": "volume",
+    "through_slice_blur_mm": 0.0
+  },
+  "pre_blur_sigma=0.5,mode=volume": {
+    "mode": "volume",
+    "pre_blur_sigma": 0.5,
+    "radii": [
+      2,
+      3
+    ],
+    "alpha": 2.0,
+    "blur_factor": 0.1,
+    "gradient_quantile": 0.0,
+    "edge_margin": 2,
+    "normalization": "volume",
+    "through_slice_blur_mm": 0.0
+  },
+  "pre_blur_sigma=1.0,mode=slice": {
+    "mode": "slice",
+    "pre_blur_sigma": 1.0,
+    "radii": [
+      2,
+      3
+    ],
+    "alpha": 2.0,
+    "blur_factor": 0.1,
+    "gradient_quantile": 0.0,
+    "edge_margin": 2,
+    "normalization": "volume",
+    "through_slice_blur_mm": 0.0
+  },
+  "pre_blur_sigma=1.0,mode=volume": {
+    "mode": "volume",
+    "pre_blur_sigma": 1.0,
+    "radii": [
+      2,
+      3
+    ],
+    "alpha": 2.0,
+    "blur_factor": 0.1,
+    "gradient_quantile": 0.0,
+    "edge_margin": 2,
+    "normalization": "volume",
+    "through_slice_blur_mm": 0.0
+  },
+  "pre_blur_sigma=1.5,mode=slice": {
+    "mode": "slice",
+    "pre_blur_sigma": 1.5,
+    "radii": [
+      2,
+      3
+    ],
+    "alpha": 2.0,
+    "blur_factor": 0.1,
+    "gradient_quantile": 0.0,
+    "edge_margin": 2,
+    "normalization": "volume",
+    "through_slice_blur_mm": 0.0
+  },
+  "pre_blur_sigma=1.5,mode=volume": {
+    "mode": "volume",
+    "pre_blur_sigma": 1.5,
+    "radii": [
+      2,
+      3
+    ],
+    "alpha": 2.0,
+    "blur_factor": 0.1,
+    "gradient_quantile": 0.0,
+    "edge_margin": 2,
+    "normalization": "volume",
+    "through_slice_blur_mm": 0.0
+  },
+  "pre_blur_sigma=2.0,mode=slice": {
+    "mode": "slice",
+    "pre_blur_sigma": 2.0,
+    "radii": [
+      2,
+      3
+    ],
+    "alpha": 2.0,
+    "blur_factor": 0.1,
+    "gradient_quantile": 0.0,
+    "edge_margin": 2,
+    "normalization": "volume",
+    "through_slice_blur_mm": 0.0
+  },
+  "pre_blur_sigma=2.0,mode=volume": {
+    "mode": "volume",
+    "pre_blur_sigma": 2.0,
+    "radii": [
+      2,
+      3
+    ],
+    "alpha": 2.0,
+    "blur_factor": 0.1,
+    "gradient_quantile": 0.0,
+    "edge_margin": 2,
+    "normalization": "volume",
+    "through_slice_blur_mm": 0.0
+  },
+  "round1-slice-edge-volume-norm": {
+    "mode": "slice",
+    "pre_blur_sigma": 0.0,
+    "radii": [
+      2,
+      3,
+      4,
+      6
+    ],
+    "alpha": 2.0,
+    "blur_factor": 0.1,
+    "gradient_quantile": 0.0,
+    "edge_margin": 2,
+    "normalization": "volume",
+    "through_slice_blur_mm": 0.0
+  },
+  "round1-volume-3d-quantile": {
+    "mode": "volume",
+    "pre_blur_sigma": 0.0,
+    "radii": [
+      2,
+      3,
+      4,
+      6
+    ],
+    "alpha": 2.0,
+    "blur_factor": 0.1,
+    "gradient_quantile": 0.2,
+    "edge_margin": 0,
+    "normalization": "volume",
+    "through_slice_blur_mm": 0.0
+  },
+  "blur1.0-radii-2-3-4-6": {
+    "mode": "slice",
+    "pre_blur_sigma": 1.0,
+    "radii": [
+      2,
+      3,
+      4,
+      6
+    ],
+    "alpha": 2.0,
+    "blur_factor": 0.1,
+    "gradient_quantile": 0.0,
+    "edge_margin": 2,
+    "normalization": "volume",
+    "through_slice_blur_mm": 0.0
+  },
+  "blur1.0-quantile0.2": {
+    "mode": "slice",
+    "pre_blur_sigma": 1.0,
+    "radii": [
+      2,
+      3
+    ],
+    "alpha": 2.0,
+    "blur_factor": 0.1,
+    "gradient_quantile": 0.2,
+    "edge_margin": 2,
+    "normalization": "volume",
+    "through_slice_blur_mm": 0.0
+  },
+  "blur1.0-3d-quantile0.2": {
+    "mode": "volume",
+    "pre_blur_sigma": 1.0,
+    "radii": [
+      2,
+      3
+    ],
+    "alpha": 2.0,
+    "blur_factor": 0.1,
+    "gradient_quantile": 0.2,
+    "edge_margin": 2,
+    "normalization": "volume",
+    "through_slice_blur_mm": 0.0
+  },
+  "blur1.5-edge4": {
+    "mode": "slice",
+    "pre_blur_sigma": 1.5,
+    "radii": [
+      2,
+      3
+    ],
+    "alpha": 2.0,
+    "blur_factor": 0.1,
+    "gradient_quantile": 0.0,
+    "edge_margin": 4,
+    "normalization": "volume",
+    "through_slice_blur_mm": 0.0
+  },
+  "blur1.0-thorugh-slice1mm": {
+    "mode": "slice",
+    "pre_blur_sigma": 1.0,
+    "radii": [
+      2,
+      3
+    ],
+    "alpha": 2.0,
+    "blur_factor": 0.1,
+    "gradient_quantile": 0.0,
+    "edge_margin": 2,
+    "normalization": "volume",
+    "through_slice_blur_mm": 1.0
+  }
+}
