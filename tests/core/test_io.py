@@ -92,6 +92,20 @@ def test_atomic_save_removes_temporary_file_on_failure(
     assert list(path.parent.iterdir()) == []
 
 
+def test_voxel_sizes_returns_the_spatial_voxel_sizes_as_floats() -> None:
+    sizes = io.voxel_sizes(nifti((2, 2, 2), affine=np.diag([0.5, 0.5, 2.0, 1.0])))
+
+    assert sizes == (0.5, 0.5, 2.0)
+    assert all(type(size) is float for size in sizes)
+
+
+def test_voxel_sizes_ignores_a_trailing_time_axis() -> None:
+    volume = nifti((2, 2, 2, 3), affine=np.diag([0.5, 0.5, 2.0, 1.0]))
+    volume.header.set_zooms((0.5, 0.5, 2.0, 9.0))
+
+    assert io.voxel_sizes(volume) == (0.5, 0.5, 2.0)
+
+
 def test_numpy_to_nifti_preserves_reference_geometry() -> None:
     reference = nifti(affine=np.diag([2, 3, 4, 1]))
 

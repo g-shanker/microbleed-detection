@@ -2,7 +2,7 @@
 dataset_dir = "/path/to/indexed/and/preprocessed/dataset"
 experiment_dir = "/desired/path/to/store/checkpoints/and/intermediates"
 device = "cuda"
-resume = true
+resume = false
 seed = 42
 
 # Detector candidate selection and persisted-variant sampling.
@@ -21,7 +21,7 @@ max_epochs = 100
 patience = 20
 learning_rate = 0.001
 adam_epsilon = 0.0001
-learning_rate_factor = 0.1
+learning_rate_factor = 0.5
 learning_rate_period = 2
 minimum_learning_rate = 0.000001
 weight_decay = 0.0
@@ -35,7 +35,7 @@ max_epochs = 100
 patience = 20
 learning_rate = 0.001
 adam_epsilon = 0.0001
-learning_rate_factor = 0.1
+learning_rate_factor = 0.5
 learning_rate_period = 2
 minimum_learning_rate = 0.000001
 weight_decay = 0.0
@@ -49,7 +49,7 @@ max_epochs = 100
 patience = 20
 learning_rate = 0.001
 adam_epsilon = 0.0001
-learning_rate_factor = 0.1
+learning_rate_factor = 0.5
 learning_rate_period = 2
 minimum_learning_rate = 0.000001
 weight_decay = 0.0

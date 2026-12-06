@@ -4,12 +4,14 @@ import pytest
 from pydantic import ValidationError
 
 from experiments.frst.config import (
+    ORIGINAL_NAME,
     PIPELINE_NAME,
     ExperimentConfig,
     expand_variants,
     load_config,
+    variant_lookup,
 )
-from experiments.frst.variants import BASELINE, FrstSpec
+from experiments.frst.variants import BASELINE, PIPELINE, FrstSpec
 
 
 def config(**values) -> ExperimentConfig:
@@ -23,11 +25,14 @@ def names(**values) -> list[str]:
 def test_the_example_config_is_valid_and_expands_to_variants() -> None:
     example = Path(__file__).parents[1] / "config.example.toml"
 
-    assert len(expand_variants(load_config(example))) > 1
+    assert len(expand_variants(load_config(example))) > 2
 
 
-def test_the_unmodified_pipeline_is_always_the_first_variant() -> None:
-    assert expand_variants(config()) == [(PIPELINE_NAME, BASELINE)]
+def test_the_pipeline_and_the_original_frst_are_always_the_first_variants() -> None:
+    assert expand_variants(config()) == [
+        (PIPELINE_NAME, PIPELINE),
+        (ORIGINAL_NAME, BASELINE),
+    ]
 
 
 def test_one_at_a_time_sweeps_change_a_single_field_each() -> None:
@@ -38,7 +43,7 @@ def test_one_at_a_time_sweeps_change_a_single_field_each() -> None:
     assert variants["alpha=1"] == FrstSpec(alpha=1)
     assert variants["alpha=3"] == FrstSpec(alpha=3)
     assert variants["edge_margin=2"] == FrstSpec(edge_margin=2)
-    assert len(variants) == 4
+    assert len(variants) == 5
 
 
 def test_grid_sweeps_try_every_combination() -> None:
@@ -49,7 +54,7 @@ def test_grid_sweeps_try_every_combination() -> None:
     )
 
     assert variants["alpha=3,edge_margin=2"] == FrstSpec(alpha=3, edge_margin=2)
-    assert len(variants) == 5
+    assert len(variants) == 6
 
 
 def test_sweeps_start_from_the_base_overrides() -> None:
@@ -64,13 +69,25 @@ def test_sweeps_start_from_the_base_overrides() -> None:
 def test_custom_variants_may_be_named() -> None:
     assert names(variants=[{"name": "mine", "alpha": 3}, {"alpha": 4}]) == [
         PIPELINE_NAME,
+        ORIGINAL_NAME,
         "mine",
         "custom-2",
     ]
 
 
 def test_variants_equal_to_an_earlier_one_are_dropped() -> None:
-    assert names(sweep={"alpha": [2, 3]}) == [PIPELINE_NAME, "alpha=3"]
+    assert names(sweep={"alpha": [2, 3]}) == [PIPELINE_NAME, ORIGINAL_NAME, "alpha=3"]
+
+
+def test_the_same_name_with_the_same_settings_is_not_a_duplicate() -> None:
+    assert names(sweep={"alpha": [3, 3]}) == [PIPELINE_NAME, ORIGINAL_NAME, "alpha=3"]
+
+
+def test_a_variant_equal_to_the_pipeline_is_dropped_but_found_by_name() -> None:
+    winner = {"name": "winner", **PIPELINE.model_dump(mode="json")}
+
+    assert "winner" not in names(variants=[winner])
+    assert variant_lookup(config(variants=[winner]))["winner"] == PIPELINE
 
 
 def test_duplicate_names_are_rejected() -> None:

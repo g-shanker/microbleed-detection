@@ -1,9 +1,13 @@
-"""A configurable FRST for comparing variants against the pipeline's FRST.
+"""A configurable FRST for comparing variants against the original and the pipeline.
 
-``FrstSpec()`` with default values reproduces ``microbleednet.core.transforms.frst``
-(slice-wise 2D voting, per-slice normalization, every nonzero gradient votes,
-no blur before the gradients).
-Every other field is an experimental modification of that baseline.
+``FrstSpec()`` with default values is the **original** FRST: the paper's four radii,
+slice-wise 2D voting, per-slice normalization, every nonzero gradient votes, no
+blur before the gradients. This is what the pipeline computed before the winner
+of the FRST experiment was ported, so results from before the port stay
+comparable. Every other field is an experimental modification of it.
+
+``PIPELINE`` is the spec of the FRST the pipeline computes now. It is built from
+the pipeline's own constants, so it follows them.
 """
 
 import math
@@ -13,13 +17,26 @@ import numpy as np
 from pydantic import BaseModel, ConfigDict, Field
 from scipy.ndimage import binary_erosion, gaussian_filter, gaussian_filter1d
 
-from microbleednet.constants import FRST_ALPHA, FRST_FACTOR_STD, FRST_RADII
+from microbleednet.constants import (
+    FRST_ALPHA,
+    FRST_EDGE_MARGIN,
+    FRST_FACTOR_STD,
+    FRST_PRE_BLUR_SIGMA,
+    FRST_RADII,
+    FRST_THROUGH_SLICE_BLUR_MM,
+)
 
 Normalization = Literal["slice", "volume"]
 
+# The original pipeline FRST, fixed here so that it does not change with the
+# pipeline's constants.
+ORIGINAL_RADII = (2, 3, 4, 6)
+ORIGINAL_ALPHA = 2
+ORIGINAL_BLUR_FACTOR = 0.1
+
 
 class FrstSpec(BaseModel):
-    """One FRST configuration; defaults match the pipeline."""
+    """One FRST configuration; defaults are the original FRST."""
 
     model_config = ConfigDict(frozen=True, extra="forbid")
 
@@ -41,17 +58,17 @@ class FrstSpec(BaseModel):
         ),
     )
     radii: tuple[int, ...] = Field(
-        default=FRST_RADII,
+        default=ORIGINAL_RADII,
         min_length=1,
         description="Voting radii in in-plane voxels; the maps are averaged.",
     )
     alpha: float = Field(
-        default=FRST_ALPHA,
+        default=ORIGINAL_ALPHA,
         gt=0,
         description="Exponent that sharpens the orientation projection map.",
     )
     blur_factor: float = Field(
-        default=FRST_FACTOR_STD,
+        default=ORIGINAL_BLUR_FACTOR,
         ge=0,
         description="Gaussian sigma of each radius map, as a fraction of the radius.",
     )
@@ -84,6 +101,16 @@ class FrstSpec(BaseModel):
 
 
 BASELINE = FrstSpec()
+
+PIPELINE = FrstSpec(
+    radii=FRST_RADII,
+    alpha=FRST_ALPHA,
+    blur_factor=FRST_FACTOR_STD,
+    pre_blur_sigma=FRST_PRE_BLUR_SIGMA,
+    edge_margin=FRST_EDGE_MARGIN,
+    normalization="volume",
+    through_slice_blur_mm=FRST_THROUGH_SLICE_BLUR_MM,
+)
 
 
 def apply(

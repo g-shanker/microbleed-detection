@@ -7,9 +7,10 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from .variants import FrstSpec
+from .variants import PIPELINE, FrstSpec
 
 PIPELINE_NAME = "pipeline"
+ORIGINAL_NAME = "original"
 
 
 class ExperimentConfig(BaseModel):
@@ -83,9 +84,35 @@ def load_config(path: Path) -> ExperimentConfig:
 def expand_variants(config: ExperimentConfig) -> list[tuple[str, FrstSpec]]:
     """Return the named, de-duplicated variants of ``config``.
 
-    The unmodified pipeline FRST always comes first as the reference.
+    The reference variants come first: ``pipeline`` is the FRST the pipeline
+    computes now and ``original`` the one it computed before the winner of an
+    earlier experiment was ported. A variant with the same settings as an earlier
+    one is dropped, so each distinct FRST is computed once.
     """
-    candidates: list[tuple[str, dict[str, Any]]] = [(PIPELINE_NAME, {})]
+    variants: list[tuple[str, FrstSpec]] = []
+    seen: set[FrstSpec] = set()
+    for name, spec in _named_specs(config):
+        if spec not in seen:
+            seen.add(spec)
+            variants.append((name, spec))
+    return variants
+
+
+def variant_lookup(config: ExperimentConfig) -> dict[str, FrstSpec]:
+    """Map every variant name to its settings, including names of dropped variants.
+
+    Use it to find a variant by the name it was given in the configuration, even
+    when another variant with the same settings is the one that is computed.
+    """
+    return dict(_named_specs(config))
+
+
+def _named_specs(config: ExperimentConfig) -> list[tuple[str, FrstSpec]]:
+    """Validate every candidate variant and reject a name used for two settings."""
+    candidates: list[tuple[str, dict[str, Any]]] = [
+        (PIPELINE_NAME, PIPELINE.model_dump()),
+        (ORIGINAL_NAME, {}),
+    ]
     if config.base:
         candidates.append(("base", dict(config.base)))
 
@@ -104,19 +131,12 @@ def expand_variants(config: ExperimentConfig) -> list[tuple[str, FrstSpec]]:
         name = str(overrides.pop("name", f"custom-{index}"))
         candidates.append((name, {**config.base, **overrides}))
 
-    variants: list[tuple[str, FrstSpec]] = []
-    seen: set[FrstSpec] = set()
-    names: set[str] = set()
+    named: dict[str, FrstSpec] = {}
     for name, overrides in candidates:
         spec = FrstSpec.model_validate(overrides)
-        if spec in seen:
-            continue
-        if name in names:
+        if named.setdefault(name, spec) != spec:
             raise ValueError(f"Duplicate variant name: {name}")
-        seen.add(spec)
-        names.add(name)
-        variants.append((name, spec))
-    return variants
+    return list(named.items())
 
 
 def _label(overrides: dict[str, Any]) -> str:

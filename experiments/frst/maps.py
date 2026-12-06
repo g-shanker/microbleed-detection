@@ -29,7 +29,7 @@ from microbleednet.orchestration.manifests import (
 )
 
 from . import scoring, variants
-from .config import ExperimentConfig, expand_variants, load_config
+from .config import ExperimentConfig, load_config, variant_lookup
 from .run import load_subject, select_subjects
 
 # A ring from 2 to 3 voxels around each lesion keeps the lesion itself visible.
@@ -203,7 +203,7 @@ def make_maps(
     log=print,
 ) -> Path:
     """Compute the named variants on one subject and save the comparison image."""
-    available = dict(expand_variants(config))
+    available = variant_lookup(config)
     by_id = {subject.subject_id: subject for subject in masked_subjects(config)}
     chosen = by_id[subject_id] if subject_id else next(iter(by_id.values()))
 
@@ -303,7 +303,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     arguments = parser.parse_args(argv)
 
     config = load_config(arguments.config)
-    available = dict(expand_variants(config))
+    available = variant_lookup(config)
     unknown = [name for name in arguments.variants if name not in available]
     if unknown:
         parser.error(f"unknown variants {unknown}; choose from {list(available)}")

@@ -49,13 +49,11 @@ def load_subject(subject: PreprocessedSubject) -> LoadedSubject:
     variant = subject.variants[0]
     assert variant.mask_path is not None
     image = io.load_volume(variant.volume_path)
-    x, y, z = (float(size) for size in image.header.get_zooms()[:3])
-    spacing = (x, y, z)
     return (
         io.nifti_to_numpy(image),
         io.nifti_to_numpy(io.load_volume(variant.mask_path)),
         io.nifti_to_numpy(io.load_volume(subject.brain_mask_path)),
-        spacing,
+        io.voxel_sizes(image),
     )
 
 

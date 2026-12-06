@@ -51,6 +51,13 @@ above in the following ways:
   SimpleITK N4 is available through `bias_field_correction = "n4"`. Evaluation
   with explicit checkpoints requires you to choose the method, and it must
   match the one used to preprocess the training data.
+* **FRST.** The paper averages the FRST over the radii 2, 3, 4 and 6. This
+  implementation uses the radii 2 and 3. It also blurs each slice in-plane
+  (Gaussian, sigma 1 voxel) before computing the FRST, excludes gradients within
+  2 voxels of the brain boundary from voting, scales each voting map once per
+  volume, and blurs the finished FRST across slices (Gaussian, sigma 1 mm). The
+  values are the `FRST_*` constants in
+  [`constants.py`](src/microbleednet/constants.py).
 
 ## Requirements
 

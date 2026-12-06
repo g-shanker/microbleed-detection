@@ -14,7 +14,7 @@ Nothing in `src/` or `tests/` imports this directory. To remove it, see
 
 | File | Purpose |
 |------|---------|
-| `variants.py` | `FrstSpec` (every tunable setting) and `apply`, a configurable FRST. `FrstSpec()` reproduces the pipeline's FRST. |
+| `variants.py` | `FrstSpec` (every tunable setting) and `apply`, a configurable FRST. `FrstSpec()` is the original FRST, and `PIPELINE` the spec of the FRST the pipeline computes now. |
 | `scoring.py` | Turns a FRST map into lesion scores and background peaks, and summarizes them into metrics. |
 | `config.py` | Experiment settings and the expansion of sweeps into named variants. |
 | `run.py` | Command-line runner. |
@@ -115,22 +115,36 @@ The run reports every step as it happens, and mirrors everything to
 ## What can be varied
 
 Every field of `FrstSpec` in [`variants.py`](variants.py) can appear under
-`[base]`, `[sweep]` or `[[variants]]`. The defaults equal the pipeline.
+`[base]`, `[sweep]` or `[[variants]]`. The defaults are the **original** FRST,
+the one the pipeline computed before the winner of the first rounds was ported:
+the paper's four radii, slice-wise voting, per-slice normalization and no blur.
+Fields you leave out keep these defaults, not the pipeline's current settings.
 
 | Field | Meaning |
 |-------|---------|
-| `mode` | `slice` votes independently per axial slice (the pipeline). `volume` votes in 3D using the voxel spacing from the image header. |
+| `mode` | `slice` votes independently per axial slice (the original and the pipeline). `volume` votes in 3D using the voxel spacing from the image header. |
 | `radii` | Voting radii in in-plane voxels. The per-radius maps are averaged. |
 | `pre_blur_sigma` | Gaussian blur, in in-plane voxels, applied to the volume before the gradients are taken, to suppress noise. `slice` mode blurs each slice on its own, `volume` mode blurs in 3D over the same physical size. A blur also spreads the brain boundary inward by about three sigma, so combine larger values with `edge_margin`. |
 | `alpha` | Exponent applied to the orientation projection map. |
 | `blur_factor` | Gaussian sigma of each radius map, as a fraction of its radius. |
 | `gradient_quantile` | Fraction of the weakest nonzero gradients (volume-wide, inside the brain) that do not vote. |
 | `edge_margin` | In-plane voxels next to the brain boundary whose gradients do not vote. |
-| `normalization` | Scale voting maps per slice (the pipeline) or once per volume. |
+| `normalization` | Scale voting maps per slice (the original) or once per volume (the pipeline). |
 | `through_slice_blur_mm` | Gaussian blur across slices, in mm, applied to the final map. |
 
-The configuration offers three ways to build variants. The unmodified pipeline
-FRST is always evaluated first, as `pipeline`.
+The configuration offers three ways to build variants. Two reference variants
+are always evaluated first:
+
+* `pipeline`: the FRST the pipeline computes now. It is built from the pipeline's
+  `FRST_*` constants, so it follows them. Currently that is `radii = [2, 3]`,
+  `pre_blur_sigma = 1.0`, `edge_margin = 2`, `normalization = "volume"` and
+  `through_slice_blur_mm = 1.0`.
+* `original`: the FRST the pipeline computed before that. Results from the
+  first rounds of this experiment called it `pipeline`.
+
+A variant with the same settings as an earlier one is not computed again, so a
+hand-written variant that equals `pipeline` shows up in `results.csv` as
+`pipeline`. You can still pass its own name to `maps`.
 
 * `[sweep]` with `sweep_mode = "one_at_a_time"` (default) changes one field at
   a time from `[base]`. This shows which settings matter at all.
@@ -337,12 +351,27 @@ counted. The variant names below come from a pre-blur sweep (see
 
 ## Adopting a variant
 
-The pipeline FRST lives in
+The winner of the first rounds is already ported: the FRST in
 [`src/microbleednet/core/transforms/frst.py`](../../src/microbleednet/core/transforms/frst.py)
-with its constants in `src/microbleednet/constants.py`. Port the winning
-settings there, update the FRST tests, then re-run `preprocess` (FRST maps are
-stored on disk) and retrain the models. A dataset preprocessed with a different
-FRST will not match a model trained with another one.
+uses the settings of the `pipeline` variant, which come from the `FRST_*`
+constants in `src/microbleednet/constants.py`. `test_pipeline_spec_reproduces_the_pipeline_frst`
+checks that this workspace and the pipeline compute the same map for them.
+
+To adopt another variant, port its settings there and update the FRST tests. If
+it uses a setting the pipeline does not have yet, such as `mode = "volume"`,
+`gradient_quantile` or a different `normalization`, the pipeline function needs
+that feature first. Then re-run `preprocess` (FRST maps are stored on disk) and
+retrain the models. A dataset preprocessed with a different FRST will not match
+a model trained with another one. The score is a proxy, so compare the old and
+the new FRST by training the detector on the same split before relying on it.
+
+Two things follow from the pipeline computing the FRST the same way as the
+`pipeline` variant:
+
+* Augmented variants get a brain mask that is translated with their volume, so
+  that the edge margin applies where their brain really is.
+* The inpainting workspace scores its FRST metrics with the pipeline's FRST, so
+  its numbers changed with the port and cannot be compared with older ones.
 
 ## Run the workspace tests
 

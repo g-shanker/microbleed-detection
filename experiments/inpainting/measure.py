@@ -101,7 +101,7 @@ def measure(
             else float("nan")
         ),
         scores=subject_scores(
-            frst.apply(inpainted),
+            frst.apply(inpainted, prepared.brain, prepared.spacing),
             prepared.lesions,
             prepared.brain,
             lesion_margin=lesion_margin,

@@ -250,7 +250,10 @@ table before changing the pipeline.
   clustering has no shape filter, so it can mask compact regions that the axial
   detector would spare. Check `lesion_loss` and the saved masks.
 * Only the unaugmented variant of each subject is evaluated, and FRST uses the
-  pipeline's current settings. Re-run after you change the FRST.
+  pipeline's current settings. Re-run after you change the FRST. In particular,
+  results from before the FRST was changed (blur, edge margin, radii 2 and 3, and
+  scaling per volume) used the original FRST, so their FRST metrics do not compare
+  with new ones.
 * The dilation uses the pipeline's cross-shaped footprint, so `N` iterations
   reach `N` voxels along the rows and columns, and fewer diagonally.
 

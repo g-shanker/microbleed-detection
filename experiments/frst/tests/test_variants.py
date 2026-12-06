@@ -6,7 +6,8 @@ from pydantic import ValidationError
 from scipy.ndimage import gaussian_filter
 
 from experiments.frst import variants
-from experiments.frst.variants import BASELINE, FrstSpec
+from experiments.frst.tests.legacy import original_frst
+from experiments.frst.variants import BASELINE, PIPELINE, FrstSpec
 from microbleednet.core.transforms import frst
 
 
@@ -26,12 +27,31 @@ def full_mask(volume: np.ndarray) -> np.ndarray:
     return np.ones(volume.shape, dtype=bool)
 
 
-def test_default_spec_reproduces_the_pipeline_frst() -> None:
+def test_default_spec_reproduces_the_original_frst() -> None:
     volume = np.random.default_rng(0).random((30, 30, 4)).astype(np.float32)
 
     actual = variants.apply(volume, full_mask(volume), (1, 1, 1), BASELINE)
 
-    np.testing.assert_allclose(actual, frst.apply(volume), atol=1e-5)
+    np.testing.assert_allclose(actual, original_frst(volume), atol=1e-5)
+
+
+def test_pipeline_spec_reproduces_the_pipeline_frst() -> None:
+    rng = np.random.default_rng(1)
+    shape = (40, 44, 8)
+    x, y = np.meshgrid(np.arange(shape[0]), np.arange(shape[1]), indexing="ij")
+    disc = (x - 20) ** 2 + (y - 22) ** 2 < 17**2
+    brain = np.repeat(disc[:, :, None], shape[2], axis=2)
+    volume = (rng.random(shape) * brain).astype(np.float32)
+    spacing = (0.47, 0.47, 0.8)
+
+    actual = variants.apply(volume, brain, spacing, PIPELINE)
+
+    np.testing.assert_allclose(actual, frst.apply(volume, brain, spacing), atol=1e-5)
+    assert actual.max() > 0
+
+
+def test_pipeline_spec_differs_from_the_original() -> None:
+    assert PIPELINE != BASELINE
 
 
 @pytest.mark.parametrize("mode", ["slice", "volume"])

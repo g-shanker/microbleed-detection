@@ -135,6 +135,42 @@ def test_execute_writes_typed_variant_outputs(
         assert preprocess.io.load_volume(path).get_data_dtype() == np.dtype(dtype)
 
 
+def test_execute_computes_the_frst_inside_the_brain_with_the_slice_spacing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    dataset_dir = _write_raw_dataset(tmp_path)
+    brain = np.zeros(SHAPE, dtype=np.uint8)
+    brain[4:12, 4:12, 4:12] = 1
+    moved_brain = np.roll(brain, 2, axis=0)
+    calls = []
+
+    def fake_preprocess(_):
+        output = _output()
+        output.brain_mask = brain
+        output.affine = np.diag([0.5, 0.5, 2.0, 1.0])
+        return output
+
+    def fake_apply(volume, brain_mask, voxel_sizes):
+        calls.append((brain_mask, voxel_sizes))
+        return np.zeros(SHAPE)
+
+    def fake_augment(volume, mask, brain_mask, rng):
+        assert brain_mask is brain
+        return volume, mask, moved_brain
+
+    monkeypatch.setattr(preprocess.processor, "preprocess", fake_preprocess)
+    monkeypatch.setattr(preprocess.frst, "apply", fake_apply)
+    monkeypatch.setattr(preprocess.augmentations, "augment", fake_augment)
+
+    preprocess.execute(PreprocessConfig(dataset_dir=dataset_dir, augmentation_factor=2))
+
+    # The first variant is not augmented; the second gets the brain mask that
+    # moved with its volume.
+    np.testing.assert_array_equal(calls[0][0], brain)
+    np.testing.assert_array_equal(calls[1][0], moved_brain)
+    assert [sizes for _, sizes in calls] == [(0.5, 0.5, 2.0)] * 2
+
+
 def test_execute_adds_subject_context_to_preprocessing_error(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, caplog
 ) -> None:

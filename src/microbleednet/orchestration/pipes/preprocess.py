@@ -124,23 +124,33 @@ def preprocess_subject(
     processed_affine = preprocess_output.affine
 
     brain_mask_path = layout.brain_mask_path(subject.subject_id)
-    io.save_volume(nib.Nifti1Image(brain_mask, processed_affine), brain_mask_path)
+    brain_mask_image = nib.Nifti1Image(brain_mask, processed_affine)
+    io.save_volume(brain_mask_image, brain_mask_path)
+    voxel_sizes = io.voxel_sizes(brain_mask_image)
 
     variants: list[PreprocessedVariant] = []
     for variant_index in range(augmentation_factor):
         variant_input_volume = processed_volume
         variant_input_mask = processed_mask
+        variant_brain_mask = brain_mask
         if variant_index > 0:
             rng = create_rng(seed, subject_index, variant_index)
-            variant_input_volume, variant_input_mask = augmentations.augment(
-                variant_input_volume, variant_input_mask, rng
+            variant_input_volume, variant_input_mask, variant_brain_mask = (
+                augmentations.augment(
+                    variant_input_volume, variant_input_mask, brain_mask, rng
+                )
             )
 
         variant_volume = nib.Nifti1Image(
             np.asarray(variant_input_volume, dtype=np.float32), processed_affine
         )
         variant_frst = nib.Nifti1Image(
-            np.asarray(frst.apply(np.asarray(variant_input_volume)), dtype=np.float32),
+            np.asarray(
+                frst.apply(
+                    np.asarray(variant_input_volume), variant_brain_mask, voxel_sizes
+                ),
+                dtype=np.float32,
+            ),
             processed_affine,
         )
         volume_path = layout.variant_volume_path(subject.subject_id, variant_index)

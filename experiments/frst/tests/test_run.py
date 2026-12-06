@@ -44,7 +44,7 @@ def test_main_writes_ranked_results_and_variant_specs(
 
     with (tmp_path / "results" / "results.csv").open() as file:
         rows = list(csv.DictReader(file))
-    assert {row["name"] for row in rows} == {"pipeline", "alpha=3"}
+    assert {row["name"] for row in rows} == {"pipeline", "original", "alpha=3"}
     assert all(row["subjects"] == "2" and row["lesions"] == "2.0" for row in rows)
     assert float(rows[0]["mean_auc"]) >= float(rows[1]["mean_auc"])
     specs = json.loads((tmp_path / "results" / "variants.json").read_text())
@@ -61,16 +61,17 @@ def test_main_logs_every_subject_and_variant_and_mirrors_to_run_log(
 
     log = (tmp_path / "results" / "run.log").read_text()
     for expected in (
-        "variants: 2; subjects: 2",
+        "variants: 3; subjects: 2",
         "[1/2] a",
         "[2/2] b",
-        "[1/2] pipeline:",
-        "[2/2] alpha=3:",
+        "[1/3] pipeline:",
+        "[2/3] original:",
+        "[3/3] alpha=3:",
         "subject done in",
         "left",
     ):
         assert expected in log
-    assert log.count("[1/2] pipeline:") == 2
+    assert log.count("[1/3] pipeline:") == 2
     log_path = tmp_path / "results" / "run.log"
     assert capsys.readouterr().out.strip().endswith(f"log: {log_path}")
 
@@ -111,7 +112,7 @@ def test_a_rerun_loads_every_score_from_the_cache(
     config = write_config(tmp_path, dataset, "[sweep]\nalpha = [3]\n")
     run.main(["--config", str(config)])
     first = (tmp_path / "results" / "results.csv").read_text()
-    assert len(frst_calls) == 4
+    assert len(frst_calls) == 6
 
     frst_calls.clear()
     assert run.main(["--config", str(config)]) == 0
@@ -119,8 +120,8 @@ def test_a_rerun_loads_every_score_from_the_cache(
     assert frst_calls == []
     assert (tmp_path / "results" / "results.csv").read_text() == first
     log = (tmp_path / "results" / "run.log").read_text()
-    assert "cache: 4 of 4 scores already computed; 0 of 2 subjects need work" in log
-    assert "all 2 variants cached" in log
+    assert "cache: 6 of 6 scores already computed; 0 of 2 subjects need work" in log
+    assert "all 3 variants cached" in log
 
 
 def test_an_interrupted_run_resumes_where_it_stopped(
@@ -130,7 +131,7 @@ def test_an_interrupted_run_resumes_where_it_stopped(
     computing = run.variants.apply
 
     def interrupt_on_third_call(volume, brain, spacing, spec):
-        if len(frst_calls) == 2:
+        if len(frst_calls) == 3:
             raise KeyboardInterrupt
         return computing(volume, brain, spacing, spec)
 
@@ -145,7 +146,7 @@ def test_an_interrupted_run_resumes_where_it_stopped(
     assert run.main(["--config", str(config)]) == 0
 
     # Subject "a" was finished before the interruption; only "b" is computed.
-    assert len(frst_calls) == 2
+    assert len(frst_calls) == 3
     with (tmp_path / "results" / "results.csv").open() as file:
         assert all(row["subjects"] == "2" for row in csv.DictReader(file))
 
@@ -175,7 +176,7 @@ def test_changed_scoring_settings_do_not_reuse_cached_scores(
     config = write_config(tmp_path, dataset, "exclusion_radius = 6\n")
     assert run.main(["--config", str(config)]) == 0
 
-    assert len(frst_calls) == 2
+    assert len(frst_calls) == 4
 
 
 def test_main_reports_the_clutter_that_stands_out(

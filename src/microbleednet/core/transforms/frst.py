@@ -3,19 +3,48 @@ import math
 import numpy as np
 import torch
 import torchvision.transforms.functional as F
+from scipy.ndimage import binary_erosion, gaussian_filter, gaussian_filter1d
 
-from ...constants import FRST_ALPHA, FRST_FACTOR_STD, FRST_RADII
+from ...constants import (
+    FRST_ALPHA,
+    FRST_EDGE_MARGIN,
+    FRST_FACTOR_STD,
+    FRST_PRE_BLUR_SIGMA,
+    FRST_RADII,
+    FRST_THROUGH_SLICE_BLUR_MM,
+)
+from ..datamodels import VoxelSpacing
 
 
 def apply(
     volume: np.ndarray,
+    brain_mask: np.ndarray,
+    voxel_sizes: VoxelSpacing,
 ) -> np.ndarray:
     """
-    Apply 3D FRST to one volume.
+    Apply slice-wise 2D FRST to one volume.
 
-    Input and output have shape ``(H, W, D)``.
+    Each axial slice is blurred in-plane and then votes on its own. Voxels within
+    ``FRST_EDGE_MARGIN`` voxels of the brain boundary do not vote, because the
+    step between the brain and the zero background would otherwise add a rim of
+    votes inside the brain. The voting maps are scaled once per volume, and the
+    finished map is blurred across slices with a sigma given in millimetres,
+    which the slice spacing in ``voxel_sizes`` converts to slices.
+
+    ``volume`` and ``brain_mask`` have shape ``(H, W, D)``, and so does the output.
     """
-    volume_tensor = torch.from_numpy(np.asarray(volume)).float()
+    blurred = gaussian_filter(
+        np.asarray(volume, dtype=np.float32),
+        (FRST_PRE_BLUR_SIGMA, FRST_PRE_BLUR_SIGMA, 0),
+        mode="nearest",
+    )
+    interior = binary_erosion(
+        np.asarray(brain_mask) > 0,
+        structure=np.ones((3, 3, 1), dtype=bool),
+        iterations=FRST_EDGE_MARGIN,
+    )
+
+    volume_tensor = torch.from_numpy(blurred).float()
     height, width, _ = volume_tensor.shape
     slices = volume_tensor.permute(2, 0, 1)
     slice_count = slices.shape[0]
@@ -23,7 +52,7 @@ def apply(
     grad_y, grad_x = torch.gradient(slices, dim=(1, 2))
     g_norm = torch.sqrt(grad_x**2 + grad_y**2)
 
-    significant = g_norm > 0
+    significant = (g_norm > 0) & torch.from_numpy(interior).permute(2, 0, 1)
     grad_x_significant = grad_x[significant]
     grad_y_significant = grad_y[significant]
     g_norm_significant = g_norm[significant]
@@ -61,10 +90,10 @@ def apply(
         magnitude.view(-1).scatter_add_(0, idx_bright, g_norm_significant)
 
         orientation = torch.abs(orientation)
-        orientation = normalize_tensor_slicewise(orientation)
+        orientation = normalize_by_maximum(orientation)
 
         magnitude = torch.abs(magnitude)
-        magnitude = normalize_tensor_slicewise(magnitude)
+        magnitude = normalize_by_maximum(magnitude)
 
         response = (orientation**FRST_ALPHA) * magnitude
 
@@ -83,19 +112,17 @@ def apply(
     output = output[:, offset:-offset, offset:-offset]
 
     result = output.permute(1, 2, 0).numpy()
-    return result
+    return gaussian_filter1d(
+        result,
+        FRST_THROUGH_SLICE_BLUR_MM / voxel_sizes[2],
+        axis=2,
+        mode="nearest",
+    )
 
 
-def normalize_tensor_slicewise(tensor: torch.Tensor) -> torch.Tensor:
-    """Scale each 2D tensor slice independently to the zero-to-one range."""
-    # Assumes tensor shape is (N, H, W)
-    t_min = tensor.amin(dim=(1, 2), keepdim=True)
-    t_max = tensor.amax(dim=(1, 2), keepdim=True)
+def normalize_by_maximum(tensor: torch.Tensor) -> torch.Tensor:
+    """Scale a voting map by its maximum over the whole volume."""
+    maximum = tensor.amax()
 
-    tensor = tensor - t_min
-    t_range = t_max - t_min
-
-    # Divide only where the range is > 0 to avoid division by zero
-    tensor = torch.where(t_range > 0, tensor / t_range, tensor)
-
-    return tensor
+    # Divide only when the maximum is > 0 to avoid division by zero
+    return torch.where(maximum > 0, tensor / maximum, tensor)
