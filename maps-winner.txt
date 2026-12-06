@@ -1,0 +1,18 @@
+subject mIP_Data_swan_COG0894: shape (293, 360, 158), 42 lesion voxels; showing axial slice 67
+base: max 0.383, 17945 background peaks (peaks>5% 3340, peaks>10% 914); lesions reach 73%, 44%, 2%, 1%, 0% of the maximum
+  maximum 0.383 at voxel (145, 181, 145), slice 145 of 158: 58 voxels from the brain edge, 91 voxels from the nearest lesion; the 99.9th percentile is 5.1% of it
+blur1.0-thorugh-slice1mm: max 0.257, 13456 background peaks (peaks>5% 1722, peaks>10% 454); lesions reach 87%, 36%, 1%, 1%, 0% of the maximum
+  maximum 0.257 at voxel (144, 182, 137), slice 137 of 158: 84 voxels from the brain edge, 84 voxels from the nearest lesion; the 99.9th percentile is 5.4% of it
+wrote experiments/frst/results-preblur/maps/mIP_Data_swan_COG0894/comparison_z67.png
+subject mIP_Data_swan_COG1150: shape (309, 367, 168), 498 lesion voxels; showing axial slice 77
+base: max 0.46, 19950 background peaks (peaks>5% 2497, peaks>10% 582); lesions reach 76%, 59%, 51%, 50%, 42%, 35%, 34%, 33%, 33%, 24%, ... of the maximum
+  maximum 0.46 at voxel (203, 159, 40), slice 40 of 168: 11 voxels from the brain edge, 95 voxels from the nearest lesion; the 99.9th percentile is 3.9% of it
+blur1.0-thorugh-slice1mm: max 0.303, 14591 background peaks (peaks>5% 1892, peaks>10% 522); lesions reach 84%, 69%, 66%, 51%, 50%, 47%, 38%, 38%, 37%, 33%, ... of the maximum
+  maximum 0.303 at voxel (251, 137, 107), slice 107 of 168: 41 voxels from the brain edge, 56 voxels from the nearest lesion; the 99.9th percentile is 5.4% of it
+wrote experiments/frst/results-preblur/maps/mIP_Data_swan_COG1150/comparison_z77.png
+subject mIP_Data_swan_UWD_097_T0: shape (302, 350, 164), 126 lesion voxels; showing axial slice 76
+base: max 0.537, 19859 background peaks (peaks>5% 1520, peaks>10% 356); lesions reach 83%, 44%, 21%, 21%, 12%, 9%, 3% of the maximum
+  maximum 0.537 at voxel (102, 115, 149), slice 149 of 164: 31 voxels from the brain edge, 81 voxels from the nearest lesion; the 99.9th percentile is 3.1% of it
+blur1.0-thorugh-slice1mm: max 0.272, 14925 background peaks (peaks>5% 1177, peaks>10% 321); lesions reach 100%, 45%, 31%, 28%, 17%, 10%, 8% of the maximum
+  maximum 0.272 at voxel (62, 115, 78), slice 78 of 164: 57 voxels from the brain edge, inside a lesion; the 99.9th percentile is 4.1% of it
+wrote experiments/frst/results-preblur/maps/mIP_Data_swan_UWD_097_T0/comparison_z76.png

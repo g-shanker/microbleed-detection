@@ -1,7 +1,13 @@
 import numpy as np
 import pytest
 
-from experiments.frst.scoring import SubjectScores, subject_scores, summarize
+from experiments.frst.scoring import (
+    SubjectScores,
+    clutter_summary,
+    peaks_above,
+    subject_scores,
+    summarize,
+)
 
 SHAPE = (20, 20, 3)
 OPTIONS = {"lesion_margin": 0, "exclusion_radius": 2, "peak_min_distance": 1}
@@ -74,8 +80,67 @@ def test_every_lesion_component_gets_its_own_score() -> None:
     np.testing.assert_allclose(np.sort(scores.lesion_scores), [0.4, 0.9])
 
 
-def subject(lesions: list[float], peaks: list[float]) -> SubjectScores:
-    return SubjectScores(np.array(lesions), np.array(peaks))
+def subject(
+    lesions: list[float], peaks: list[float], map_max: float = float("nan")
+) -> SubjectScores:
+    return SubjectScores(np.array(lesions), np.array(peaks), map_max)
+
+
+def test_map_max_is_the_largest_value_inside_the_brain() -> None:
+    values = frst_map(p5_5=0.9, p15_15=0.5, p2_2=7.0)
+    mask = brain()
+    mask[:5, :5] = False
+
+    scores = subject_scores(values, lesion_at(5, 5), mask, **OPTIONS)
+
+    assert scores.map_max == pytest.approx(0.9)
+
+
+def test_peaks_above_counts_the_peaks_reaching_a_share_of_the_maximum() -> None:
+    scores = subject([], [0.05, 0.1, 0.5, 1.0], map_max=1.0)
+
+    assert peaks_above(scores, 0.1) == 3
+    assert peaks_above(scores, 0.5) == 2
+    assert peaks_above(scores, 1.0) == 1
+
+
+def test_clutter_summary_pools_what_outranks_lesions_and_stands_out() -> None:
+    subjects = [
+        subject([0.9, 0.3], [0.5, 1.0, 0.1], map_max=1.0),
+        subject([2.0], [1.0], map_max=2.0),
+    ]
+
+    result = clutter_summary(subjects, fractions=(0.1, 0.5))
+
+    # The lesions are outranked by 1, 2 and 0 peaks of their own subject.
+    assert result["outranked_by"] == 1.0
+    assert result["peaks>10%"] == pytest.approx((3 + 1) / 2)
+    assert result["peaks>50%"] == pytest.approx((2 + 1) / 2)
+
+
+def test_clutter_summary_pools_how_visible_lesions_are() -> None:
+    subjects = [
+        subject([0.9, 0.04], [0.5, 1.0, 0.1], map_max=1.0),
+        subject([0.2], [1.0], map_max=2.0),
+        subject([0.5], [1.0], map_max=float("nan")),
+    ]
+
+    result = clutter_summary(subjects, fractions=(0.05, 0.5))
+
+    # The strengths are 0.9, 0.04 and 0.1; the lesion of the third subject has no
+    # known maximum to compare with.
+    assert result["lesion_vs_max"] == pytest.approx(0.1)
+    assert result["lesions<5%"] == pytest.approx(1 / 3)
+    assert result["lesions<50%"] == pytest.approx(2 / 3)
+
+
+def test_clutter_summary_without_lesions_or_maximum_is_nan() -> None:
+    result = clutter_summary([subject([], [1.0])], fractions=(0.1,))
+
+    assert np.isnan(result["outranked_by"])
+    assert np.isnan(result["peaks>10%"])
+    assert np.isnan(result["lesion_vs_max"])
+    assert np.isnan(result["lesions<10%"])
 
 
 def test_auc_is_the_share_of_background_peaks_below_the_lesion() -> None:

@@ -18,6 +18,10 @@ exclusion_radius = 4    # voxels around lesions that hold no background peaks
 peak_min_distance = 3   # minimum voxel distance between background peaks
 recall_at = [5, 20]
 
+# Fractions of a subject's map maximum for the peaks>P% columns, which count the
+# background peaks that stand out on a linear grey scale, as in the paper's figures.
+clutter_fractions = [0.05, 0.1]
+
 # "one_at_a_time" changes one swept field at a time from the base;
 # "grid" tries every combination of the swept values.
 sweep_mode = "one_at_a_time"

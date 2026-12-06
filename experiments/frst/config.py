@@ -5,7 +5,7 @@ import tomllib
 from pathlib import Path
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from .variants import FrstSpec
 
@@ -38,6 +38,14 @@ class ExperimentConfig(BaseModel):
     recall_at: tuple[int, ...] = Field(
         default=(5, 20), min_length=1, description="K values of the recall@K metric."
     )
+    clutter_fractions: tuple[float, ...] = Field(
+        default=(0.05, 0.1),
+        min_length=1,
+        description=(
+            "Fractions of a subject's map maximum for the peaks>P% columns, which "
+            "count the background peaks that stand out on a linear grey scale."
+        ),
+    )
     sweep_mode: Literal["one_at_a_time", "grid"] = Field(
         default="one_at_a_time",
         description=(
@@ -56,6 +64,14 @@ class ExperimentConfig(BaseModel):
         default_factory=list,
         description="Extra hand-written variants; an optional 'name' key names one.",
     )
+
+    @field_validator("clutter_fractions")
+    @classmethod
+    def valid_fractions(cls, values: tuple[float, ...]) -> tuple[float, ...]:
+        """Require fractions above 0 and at most 1."""
+        if any(not 0 < value <= 1 for value in values):
+            raise ValueError("clutter_fractions must be above 0 and at most 1")
+        return values
 
 
 def load_config(path: Path) -> ExperimentConfig:

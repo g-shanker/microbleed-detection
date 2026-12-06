@@ -6,8 +6,10 @@ ones, so it also picks up variants added to the configuration later.
 
 An entry is only reused when everything that determines it is unchanged: the
 variant's exact settings, the scoring settings, and the subject's input files
-(path, size and modification time). It does not notice edits to the code, so
-delete the cache directory after changing ``variants.py`` or ``scoring.py``.
+(path, size and modification time). An entry written before a stored value was
+added (such as ``map_max``) is unreadable and simply computed again. The cache
+does not notice other edits to the code, so delete the cache directory after
+changing ``variants.py`` or ``scoring.py``.
 """
 
 import hashlib
@@ -49,7 +51,11 @@ class ScoreCache:
         try:
             with np.load(self._path(subject, spec)) as stored:
                 return CachedScores(
-                    SubjectScores(stored["lesion_scores"], stored["background_peaks"]),
+                    SubjectScores(
+                        stored["lesion_scores"],
+                        stored["background_peaks"],
+                        float(stored["map_max"]),
+                    ),
                     float(stored["seconds"]),
                 )
         except (OSError, ValueError, EOFError, KeyError, zipfile.BadZipFile):
@@ -70,6 +76,7 @@ class ScoreCache:
             temporary,
             lesion_scores=scores.lesion_scores,
             background_peaks=scores.background_peaks,
+            map_max=scores.map_max,
             seconds=seconds,
         )
         temporary.replace(path)

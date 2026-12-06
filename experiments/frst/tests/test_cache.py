@@ -8,7 +8,7 @@ from experiments.frst.tests.support import make_subject
 from experiments.frst.variants import FrstSpec
 
 SETTINGS = {"lesion_margin": 1, "exclusion_radius": 4, "peak_min_distance": 3}
-SCORES = SubjectScores(np.array([0.5, 0.75]), np.array([0.1, 0.2, 0.3]))
+SCORES = SubjectScores(np.array([0.5, 0.75]), np.array([0.1, 0.2, 0.3]), 0.9)
 
 
 def stored_cache(tmp_path: Path):
@@ -29,6 +29,7 @@ def test_stored_scores_round_trip(tmp_path: Path) -> None:
         loaded.scores.background_peaks, SCORES.background_peaks
     )
     assert loaded.seconds == 1.5
+    assert loaded.scores.map_max == 0.9
     assert [path.name for path in (tmp_path / "cache" / "a").iterdir()] == [
         next((tmp_path / "cache" / "a").glob("*.npz")).name
     ]
@@ -50,6 +51,22 @@ def test_scores_are_not_reused_after_the_subject_files_change(tmp_path: Path) ->
     mask = Path(subject.variants[0].mask_path or "")
 
     mask.write_bytes(mask.read_bytes() + b"\0")
+
+    assert cache.load(subject, FrstSpec()) is None
+
+
+def test_entries_written_before_map_max_was_stored_are_recomputed(
+    tmp_path: Path,
+) -> None:
+    cache, subject = stored_cache(tmp_path)
+
+    for path in (tmp_path / "cache").rglob("*.npz"):
+        np.savez(
+            path,
+            lesion_scores=SCORES.lesion_scores,
+            background_peaks=SCORES.background_peaks,
+            seconds=1.5,
+        )
 
     assert cache.load(subject, FrstSpec()) is None
 

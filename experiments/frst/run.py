@@ -149,10 +149,16 @@ def evaluate(
             per_variant[name].append(entry.scores)
             seconds[name] += entry.seconds
             if state:
+                clutter = ", ".join(
+                    f"{scoring.peaks_label(fraction)} "
+                    f"{scoring.peaks_above(entry.scores, fraction)}"
+                    for fraction in config.clutter_fractions
+                )
                 log(
                     f"  [{index}/{len(named_specs)}] {name}: "
                     f"{len(entry.scores.lesion_scores)} lesions, "
-                    f"{len(entry.scores.background_peaks)} background peaks, {state}"
+                    f"{len(entry.scores.background_peaks)} background peaks "
+                    f"({clutter}), {state}"
                 )
         if pending:
             worked += 1
@@ -167,6 +173,7 @@ def evaluate(
     for name, spec in named_specs:
         row: dict[str, object] = {"name": name}
         row.update(scoring.summarize(per_variant[name], config.recall_at))
+        row.update(scoring.clutter_summary(per_variant[name], config.clutter_fractions))
         row["subjects"] = len(subjects)
         row["seconds"] = round(seconds[name], 2)
         row.update(
@@ -194,9 +201,21 @@ def write_results(
     (output_dir / "variants.json").write_text(json.dumps(specs, indent=2) + "\n")
 
 
-def format_table(rows: Sequence[dict[str, object]], recall_at: Sequence[int]) -> str:
+def format_table(
+    rows: Sequence[dict[str, object]],
+    recall_at: Sequence[int],
+    clutter_fractions: Sequence[float] = (),
+) -> str:
     """Render the ranking as plain text."""
-    metrics = ["mean_auc", *(f"recall@{count}" for count in recall_at), "seconds"]
+    metrics = [
+        "mean_auc",
+        *(f"recall@{count}" for count in recall_at),
+        "outranked_by",
+        "lesion_vs_max",
+        *(scoring.lesions_label(fraction) for fraction in clutter_fractions),
+        *(scoring.peaks_label(fraction) for fraction in clutter_fractions),
+        "seconds",
+    ]
     width = max(len(str(row["name"])) for row in rows)
     lines = [f"{'variant':<{width}}  " + "  ".join(f"{m:>10}" for m in metrics)]
     for row in rows:
@@ -243,7 +262,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         raise
     write_results(config.output_dir, rows, named_specs)
     log.raw("")
-    log.raw(format_table(rows, config.recall_at))
+    log.raw(format_table(rows, config.recall_at, config.clutter_fractions))
     log.raw("")
     log(f"wrote {config.output_dir / 'results.csv'}")
     log(f"log: {log.path}")

@@ -18,6 +18,17 @@ def save(path: Path, array: np.ndarray) -> str:
     return str(path)
 
 
+def write_config(tmp_path: Path, dataset: Path, extra: str = "") -> Path:
+    """Write a small experiment configuration; ``extra`` is appended as TOML."""
+    path = tmp_path / "config.toml"
+    path.write_text(
+        f'dataset_dir = "{dataset.as_posix()}"\n'
+        f'output_dir = "{(tmp_path / "results").as_posix()}"\n'
+        "peak_min_distance = 2\nrecall_at = [1]\n" + extra
+    )
+    return path
+
+
 def make_subject(
     directory: Path, subject_id: str, *, with_mask: bool = True
 ) -> PreprocessedSubject:

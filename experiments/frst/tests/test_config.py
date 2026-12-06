@@ -87,6 +87,12 @@ def test_invalid_spec_values_are_rejected() -> None:
         expand_variants(config(sweep={"gradient_quantile": [1.5]}))
 
 
+@pytest.mark.parametrize("fractions", [[0.0], [1.5], [0.1, -0.2]])
+def test_clutter_fractions_must_be_above_zero_and_at_most_one(fractions) -> None:
+    with pytest.raises(ValidationError):
+        config(clutter_fractions=fractions)
+
+
 def test_load_config_reads_toml(tmp_path: Path) -> None:
     path = tmp_path / "config.toml"
     path.write_text('dataset_dir = "data"\nmax_subjects = 3\n[sweep]\nalpha = [3]\n')

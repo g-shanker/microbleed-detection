@@ -5,40 +5,12 @@ from pathlib import Path
 import pytest
 
 from experiments.frst import run
-from experiments.frst.tests.support import make_subject
+from experiments.frst.tests.support import make_subject, write_config
 from microbleednet.orchestration.layouts import DatasetLayout
 from microbleednet.orchestration.manifests import (
     ManifestStatus,
     PreprocessedDatasetManifest,
 )
-
-
-@pytest.fixture
-def dataset(tmp_path: Path) -> Path:
-    dataset_dir = tmp_path / "dataset"
-    dataset_dir.mkdir()
-    subjects = [
-        make_subject(tmp_path, "a"),
-        make_subject(tmp_path, "b"),
-        make_subject(tmp_path, "unmasked", with_mask=False),
-    ]
-    PreprocessedDatasetManifest(
-        status=ManifestStatus.COMPLETE,
-        subjects=subjects,
-        bias_field_correction="fast",
-        raw_manifest_fingerprint="raw",
-    ).write(DatasetLayout(dataset_dir=dataset_dir).preprocessed_manifest_path())
-    return dataset_dir
-
-
-def write_config(tmp_path: Path, dataset: Path, extra: str = "") -> Path:
-    path = tmp_path / "config.toml"
-    path.write_text(
-        f'dataset_dir = "{dataset.as_posix()}"\n'
-        f'output_dir = "{(tmp_path / "results").as_posix()}"\n'
-        "peak_min_distance = 2\nrecall_at = [1]\n" + extra
-    )
-    return path
 
 
 def test_select_subjects_skips_unmasked_subjects(dataset: Path) -> None:
@@ -204,6 +176,23 @@ def test_changed_scoring_settings_do_not_reuse_cached_scores(
     assert run.main(["--config", str(config)]) == 0
 
     assert len(frst_calls) == 2
+
+
+def test_main_reports_the_clutter_that_stands_out(
+    tmp_path: Path, dataset: Path
+) -> None:
+    config = write_config(tmp_path, dataset, "clutter_fractions = [0.1]\n")
+
+    assert run.main(["--config", str(config)]) == 0
+
+    with (tmp_path / "results" / "results.csv").open() as file:
+        rows = list(csv.DictReader(file))
+    assert "outranked_by" in rows[0] and "peaks>10%" in rows[0]
+    assert "lesion_vs_max" in rows[0] and "lesions<10%" in rows[0]
+    assert "peaks>5%" not in rows[0] and "lesions<5%" not in rows[0]
+    log = (tmp_path / "results" / "run.log").read_text()
+    assert "background peaks (peaks>10% " in log
+    assert "outranked_by" in log and "peaks>10%" in log.split("variant")[-1]
 
 
 def test_dry_run_lists_variants_without_computing(

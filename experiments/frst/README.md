@@ -19,6 +19,7 @@ Nothing in `src/` or `tests/` imports this directory. To remove it, see
 | `config.py` | Experiment settings and the expansion of sweeps into named variants. |
 | `run.py` | Command-line runner. |
 | `cache.py` | Saves every variant's scores per subject, so a stopped run resumes. |
+| `maps.py` | Saves the FRST maps of chosen variants as pictures, to compare with the paper's figures. |
 | `log.py` | Progress output, mirrored to `run.log`. |
 | `config.example.toml` | Annotated example configuration. |
 | `tests/` | Tests for the workspace (not part of the project's test gate). |
@@ -62,8 +63,10 @@ closed terminal), run the same command again: finished scores are loaded
 instead of recomputed, and only the missing ones are computed. This also means:
 
 * **Adding variants** to the configuration later only computes the new ones.
-* **Changing `recall_at`** needs no recomputation, because it is only applied
-  when the scores are summarized.
+* **Changing `recall_at` or `clutter_fractions`** needs no recomputation,
+  because they are only applied when the scores are summarized.
+* **Entries from before `outranked_by` and `peaks>P%` existed** are computed
+  again, because they did not store the map maximum those columns need.
 * **Changing `lesion_margin`, `exclusion_radius` or `peak_min_distance`**
   recomputes everything, since they change the scores. So does a change to
   a variant's settings, but only for that variant.
@@ -89,8 +92,8 @@ The run reports every step as it happens, and mirrors everything to
 [18:37:31] cache: 0 of 440 scores already computed; 20 of 20 subjects need work
 [18:37:31] [1/20] subject-001
 [18:37:32]   loaded in 0.4s: shape (190, 220, 60), spacing (0.5, 0.5, 2.0)
-[18:37:34]   [1/22] pipeline: 3 lesions, 143 background peaks, 1.9s
-[18:37:36]   [2/22] radii=[2, 3, 4]: 3 lesions, 151 background peaks, 1.5s
+[18:37:34]   [1/22] pipeline: 3 lesions, 143 background peaks (peaks>5% 9, peaks>10% 3), 1.9s
+[18:37:36]   [2/22] radii=[2, 3, 4]: 3 lesions, 151 background peaks (peaks>5% 11, peaks>10% 4), 1.5s
 [18:38:40]   subject done in 69s; about 21m left
 ```
 
@@ -162,10 +165,163 @@ subjects:
   subject match or exceed. This approximates sensitivity when each subject can
   afford about K false candidates.
 
-Variants are ranked by `mean_auc`, then by each `recall@K`. `results.csv` holds
+Four more kinds of column describe the maps in terms of what a person sees when
+they are shown on a linear grey scale up to their maximum, as in Figure 2 of the
+paper. They exist because the raw number of background peaks is misleading: the
+map is smooth and positive almost everywhere, so every faint ripple is a local
+maximum, and most of the thousands of peaks per subject are far below the
+lesions. On such a picture only responses that are a sizeable share of the
+subject's maximum are visible.
+
+* `outranked_by`: the median, over lesions, of how many background peaks of the
+  lesion's subject match or exceed its score. Lower is better, and 0 means the
+  lesion is the strongest thing in its subject.
+* `lesion_vs_max`: the median, over lesions, of the lesion's score as a share of
+  its subject's map maximum (inside the brain). Higher is better. It is how
+  bright a typical lesion is in the picture, so a lesion at 0.05 is close to
+  invisible however it ranks. It differs from the ranking metrics, because a
+  variant can rank lesions well while a few strong responses elsewhere keep
+  them dim.
+* `lesions<5%`, `lesions<10%`: the share of lesions below that share of their
+  subject's maximum. Lower is better.
+* `peaks>5%`, `peaks>10%`: the mean number of background peaks per subject that
+  reach that share of the subject's map maximum, so they show how many dots
+  stand out next to the strongest response.
+
+The shares come from `clutter_fractions`. All of these are computed when the
+scores are summarized, so changing the setting needs no recomputation.
+
+Variants are ranked by `mean_auc`, then by each `recall@K`. The clutter columns
+do not affect the ranking. `results.csv` holds
 the ranking together with every variant's settings, the lesion and subject
 counts, and the seconds spent computing the variant. `variants.json` holds the
 exact settings.
+
+## Looking at the maps
+
+Numbers cannot show whether a map looks like the paper's. `maps` computes
+chosen variants on one subject and saves a picture with a row per variant: the
+input slice, the FRST map, and the map with the annotated lesions ringed in red.
+Every map is drawn on a linear grey scale up to its own maximum inside the
+brain, like the maps in Figure 2 of the paper, so faint clutter is dark grey and
+the strongest responses are white:
+
+```shell
+uv run python -m experiments.frst.maps --config experiments/frst/config.toml \
+    --variants pipeline "pre_blur_sigma=1.0,mode=slice"
+```
+
+* `--variants` takes names as listed by `--dry-run` and in `results.csv`. Quote
+  names that contain spaces, such as `"radii=[2, 3]"`.
+* `--subject` picks the subject (the first one with a lesion mask by default)
+  and `--slice` the axial slice (the one with the most lesion voxels by
+  default). A subject with many lesions makes the better comparison.
+* `--clip-percentile 99.9` shows the 99.9th percentile as white instead of the
+  maximum, which brightens the weaker responses.
+* `--nifti` also saves the volume, the lesions and each map as `.nii.gz` files,
+  to open in a viewer. They are large (one float volume per variant).
+* The pictures land in `results/maps/<subject_id>/comparison_z<slice>.png`.
+  They are drawn with Pillow, which comes with `torchvision`, so nothing extra
+  needs installing.
+
+The command also prints, per variant, the map maximum, the number of background
+peaks (and how many reach each share of the maximum), and how strong each
+lesion's response is relative to that maximum. Lesions that reach only a few
+percent of the maximum are invisible on the picture, however they rank.
+
+A second line per variant says where the maximum sits: its voxel position and
+slice, its distance in voxels from the brain edge and from the nearest lesion,
+and the 99.9th percentile of the brain's values as a share of the maximum. The
+maximum sets the scale of every picture, so this tells you what stretches it.
+A maximum at the brain edge or in the first or last slices points to an edge
+artefact, one far from every lesion on a vessel or another structure, and one
+inside or next to a lesion to a real microbleed. A 99.9th percentile of only a
+few percent of the maximum means a handful of outliers stretch the scale. Draw
+the slice with the maximum by passing its number as `--slice`.
+
+## Suggested next runs
+
+After a sweep, these steps show whether the clutter is real or only how it is
+counted. The variant names below come from a pre-blur sweep (see
+`config.example.toml`); use the names from your own `results.csv`, and replace
+`experiments/frst/results` with your `output_dir` if you changed it.
+
+1. Run the experiment again. Entries cached before the clutter columns existed
+   are computed again, so the first run takes as long as a fresh one. Use
+   `python -u` so every log line appears immediately even when the output is
+   redirected:
+
+   ```shell
+   uv run python -u -m experiments.frst.run --config experiments/frst/config.toml
+   ```
+
+2. Read the final table. It is at the end of `run.log`:
+
+   ```shell
+   sed -n '/^variant/,$p' experiments/frst/results/run.log
+   ```
+
+   Look at `outranked_by` and `peaks>10%` next to `recall@5` and `recall@20`. A
+   variant whose clutter really shrinks has a lower `outranked_by` and fewer
+   `peaks>10%` at the same or better recall.
+
+3. Pick a subject with many lesions, which makes the better picture. The log
+   lists every subject followed by the lesion count of its first variant:
+
+   ```shell
+   grep -E '\] \[[0-9]+/[0-9]+\] [^ ]+$|\[1/[0-9]+\] pipeline:' \
+       experiments/frst/results/run.log
+   ```
+
+4. Save the maps of the reference and the best variants for that subject. Add
+   the winners from step 2 and quote names that contain spaces:
+
+   ```shell
+   uv run python -m experiments.frst.maps \
+       --config experiments/frst/config.toml \
+       --subject mIP_Data_swan_UWD_100_T0 \
+       --variants pipeline base "pre_blur_sigma=1.0,mode=slice" \
+                  "pre_blur_sigma=1.0,mode=volume" --clip-percentile 99.9
+   ```
+
+   Run it a second time with `--clip-percentile 99.9` to see the weaker
+   responses as well. Copy the pictures from
+   `experiments/frst/results/maps/<subject_id>/` to the machine you view them on
+   (for example with `scp`).
+
+5. Compare each picture with Figure 2 of the paper. Draw them without
+   `--clip-percentile` for this, because that is the paper's scale: with 99.9,
+   white is a value only a few percent of the maximum, so lesions and speckle
+   both saturate and look alike.
+   * **A black background with a few white dots:** the clutter is mostly a
+     matter of how the map is shown. The map already behaves like the paper's,
+     and nothing needs reducing.
+   * **Grey texture and many bright dots next to the lesion rings:** the maps
+     are noisier than the paper's. Prefer the variant with the cleanest
+     picture and the lowest `peaks>10%`, and check its lesion strengths in the
+     printed numbers.
+   * **Lesion rings on a dark spot:** that lesion is weak in the map, whatever
+     the ranking says. Step 6 finds out why.
+
+6. Find what is stronger than the lesions in the subjects where they are weak,
+   which `lesion_vs_max` and `lesions<5%` in the table point out. Run `maps` for
+   one such subject and one variant, and read the line that says where the
+   maximum sits:
+
+   ```shell
+   uv run python -m experiments.frst.maps \
+       --config experiments/frst/config.toml \
+       --subject <weak_subject_id> --variants <best_variant>
+   ```
+
+   Then draw the slice that holds the maximum with `--slice <its number>` and
+   open the NIfTI files (`--nifti`) in a viewer. The usual causes are a vessel,
+   the brain edge or an unannotated microbleed, and each one needs a different
+   fix: better vessel inpainting, a wider `edge_margin`, or a correction of the
+   annotations.
+
+7. Train the detector on the best two or three variants before adopting one,
+   since the score only approximates detector quality.
 
 ## Limitations
 
