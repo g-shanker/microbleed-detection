@@ -22,6 +22,7 @@ from microbleednet.orchestration.manifests import (
 )
 
 from . import scoring, variants
+from .cache import CachedScores, ScoreCache
 from .config import ExperimentConfig, expand_variants, load_config
 from .log import Log, RunLog, format_duration, silent
 
@@ -40,9 +41,10 @@ def select_subjects(
     return [subject for index, subject in enumerate(masked) if index in chosen]
 
 
-def load_subject(
-    subject: PreprocessedSubject,
-) -> tuple[np.ndarray, np.ndarray, np.ndarray, tuple[float, float, float]]:
+LoadedSubject = tuple[np.ndarray, np.ndarray, np.ndarray, tuple[float, float, float]]
+
+
+def load_subject(subject: PreprocessedSubject) -> LoadedSubject:
     """Load the volume, lesion mask and brain mask of the unaugmented variant."""
     variant = subject.variants[0]
     assert variant.mask_path is not None
@@ -57,6 +59,24 @@ def load_subject(
     )
 
 
+def score_variant(
+    config: ExperimentConfig, loaded: LoadedSubject, spec: variants.FrstSpec
+) -> CachedScores:
+    """Compute one variant's FRST on a loaded subject and score it, with timing."""
+    volume, lesions, brain, spacing = loaded
+    started = time.perf_counter()
+    frst_map = variants.apply(volume, brain, spacing, spec)
+    scores = scoring.subject_scores(
+        frst_map,
+        lesions,
+        brain,
+        lesion_margin=config.lesion_margin,
+        exclusion_radius=config.exclusion_radius,
+        peak_min_distance=config.peak_min_distance,
+    )
+    return CachedScores(scores, time.perf_counter() - started)
+
+
 def evaluate(
     config: ExperimentConfig,
     named_specs: Sequence[tuple[str, variants.FrstSpec]],
@@ -65,47 +85,83 @@ def evaluate(
 ) -> list[dict[str, object]]:
     """Score every variant on every subject and return one row per variant.
 
-    Progress is reported to ``log``: every subject, every variant on it and an
-    estimate of the time left.
+    Scores are cached as soon as they are computed (see ``cache.py``), so a rerun
+    only computes what is missing. Progress is reported to ``log``: every
+    subject, every variant on it and an estimate of the time left.
     """
+    cache = ScoreCache(
+        config.output_dir / "cache",
+        {
+            "lesion_margin": config.lesion_margin,
+            "exclusion_radius": config.exclusion_radius,
+            "peak_min_distance": config.peak_min_distance,
+        },
+    )
+    found = {
+        (subject.subject_id, name): cache.load(subject, spec)
+        for subject in subjects
+        for name, spec in named_specs
+    }
+    todo = [
+        subject
+        for subject in subjects
+        if any(found[subject.subject_id, name] is None for name, _ in named_specs)
+    ]
+    cached = sum(entry is not None for entry in found.values())
+    log(
+        f"cache: {cached} of {len(found)} scores already computed; "
+        f"{len(todo)} of {len(subjects)} subjects need work"
+    )
+
     per_variant: dict[str, list[scoring.SubjectScores]] = {
         name: [] for name, _ in named_specs
     }
     seconds = dict.fromkeys(per_variant, 0.0)
-    run_started = time.perf_counter()
+    worked = 0
+    worked_seconds = 0.0
     for position, subject in enumerate(subjects, start=1):
         subject_started = time.perf_counter()
+        pending = any(
+            found[subject.subject_id, name] is None for name, _ in named_specs
+        )
         log(f"[{position}/{len(subjects)}] {subject.subject_id}")
-        volume, lesions, brain, spacing = load_subject(subject)
-        log(
-            f"  loaded in {time.perf_counter() - subject_started:.1f}s: "
-            f"shape {volume.shape}, spacing {tuple(round(s, 2) for s in spacing)}"
-        )
+        if not pending:
+            log(f"  all {len(named_specs)} variants cached")
+        loaded: LoadedSubject | None = None
         for index, (name, spec) in enumerate(named_specs, start=1):
-            started = time.perf_counter()
-            frst_map = variants.apply(volume, brain, spacing, spec)
-            scores = scoring.subject_scores(
-                frst_map,
-                lesions,
-                brain,
-                lesion_margin=config.lesion_margin,
-                exclusion_radius=config.exclusion_radius,
-                peak_min_distance=config.peak_min_distance,
-            )
-            per_variant[name].append(scores)
-            elapsed = time.perf_counter() - started
-            seconds[name] += elapsed
+            entry = found[subject.subject_id, name]
+            if entry is None:
+                if loaded is None:
+                    started = time.perf_counter()
+                    loaded = load_subject(subject)
+                    log(
+                        f"  loaded in {time.perf_counter() - started:.1f}s: "
+                        f"shape {loaded[0].shape}, "
+                        f"spacing {tuple(round(s, 2) for s in loaded[3])}"
+                    )
+                entry = score_variant(config, loaded, spec)
+                cache.store(subject, spec, entry.scores, entry.seconds)
+                state = f"{entry.seconds:.1f}s"
+            elif pending:
+                state = f"cached, originally {entry.seconds:.1f}s"
+            else:
+                state = None
+            per_variant[name].append(entry.scores)
+            seconds[name] += entry.seconds
+            if state:
+                log(
+                    f"  [{index}/{len(named_specs)}] {name}: "
+                    f"{len(entry.scores.lesion_scores)} lesions, "
+                    f"{len(entry.scores.background_peaks)} background peaks, {state}"
+                )
+        if pending:
+            worked += 1
+            worked_seconds += time.perf_counter() - subject_started
+            remaining = worked_seconds / worked * (len(todo) - worked)
             log(
-                f"  [{index}/{len(named_specs)}] {name}: "
-                f"{len(scores.lesion_scores)} lesions, "
-                f"{len(scores.background_peaks)} background peaks, {elapsed:.1f}s"
+                f"  subject done in {time.perf_counter() - subject_started:.0f}s; "
+                f"about {format_duration(remaining)} left"
             )
-        done = time.perf_counter() - run_started
-        remaining = done / position * (len(subjects) - position)
-        log(
-            f"  subject done in {time.perf_counter() - subject_started:.0f}s; "
-            f"elapsed {format_duration(done)}, about {format_duration(remaining)} left"
-        )
 
     rows: list[dict[str, object]] = []
     for name, spec in named_specs:
@@ -178,8 +234,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     log(f"variants: {len(named_specs)}; subjects: {len(subjects)}")
     try:
         rows = evaluate(config, named_specs, subjects, log)
+    except KeyboardInterrupt:
+        log("INTERRUPTED; finished scores are cached, rerun the same command to resume")
+        raise
     except Exception:
-        log("FAILED; the run stopped with this error:")
+        log("FAILED; finished scores are cached, rerun to resume. The error:")
         log.raw(traceback.format_exc())
         raise
     write_results(config.output_dir, rows, named_specs)
