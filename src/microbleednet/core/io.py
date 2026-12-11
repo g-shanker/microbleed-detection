@@ -12,7 +12,7 @@ import torch.nn as nn
 
 from ..errors import ApplicationError
 from . import utils
-from .datamodels import CheckpointState
+from .datamodels import CheckpointState, VoxelSpacing
 
 
 @contextmanager
@@ -72,6 +72,12 @@ def save_volume(volume: nib.Nifti1Image, path: Path) -> None:
 def nifti_to_numpy(volume: nib.Nifti1Image) -> np.ndarray:
     """Materialize a NIfTI volume as a NumPy array."""
     return volume.get_fdata()
+
+
+def voxel_sizes(volume: nib.Nifti1Image) -> VoxelSpacing:
+    """Return the voxel sizes of a volume's three spatial axes, in millimetres."""
+    x, y, z = (float(size) for size in volume.header.get_zooms()[:3])
+    return x, y, z
 
 
 def numpy_to_nifti(array: np.ndarray, reference: nib.Nifti1Image) -> nib.Nifti1Image:

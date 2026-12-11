@@ -8,6 +8,7 @@ wheels/
 
 # Dev artifacts
 .github
+.vscode
 
 # Test artifacts
 .coverage
@@ -16,3 +17,6 @@ htmlcov/
 
 # Virtual environments
 .venv
+
+# Imaging data
+*.nii.gz
