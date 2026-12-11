@@ -15,7 +15,7 @@ from ...constants import (
 )
 from ...core import io as core_io
 from ...core.common.models import CandidateDetector, CandidateDiscriminatorStudent
-from ...core.datamodels import Modality, VoxelSpacing
+from ...core.datamodels import Modality
 from ...core.engines import inference as core_inference
 from ...core.engines import processor as core_processor
 from ...errors import ApplicationError
@@ -194,12 +194,7 @@ def infer_subject(
         use_amp,
     )
 
-    zooms = list(volume_image.header.get_zooms())
-    voxel_sizes: VoxelSpacing = (
-        float(zooms[0]),
-        float(zooms[1]),
-        float(zooms[2]),
-    )
+    voxel_sizes = core_io.voxel_sizes(volume_image)
     final_mask_array = core_processor.postprocess(
         retained_labels,
         brain_mask,

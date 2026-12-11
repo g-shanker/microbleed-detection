@@ -205,7 +205,7 @@ def bias_field_correct_n4(
     mask_data = io.nifti_to_numpy(brain_mask).T.astype(np.uint8)
     sitk_mask = sitk.GetImageFromArray(mask_data)
 
-    spacing = [float(s) for s in volume.header.get_zooms()[:3]]
+    spacing = io.voxel_sizes(volume)
     sitk_volume.SetSpacing(spacing)
     sitk_mask.SetSpacing(spacing)
 
